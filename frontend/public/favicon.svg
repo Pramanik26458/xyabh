@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pk-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#102C2A" />
+      <stop offset="55%" stop-color="#397A67" />
+      <stop offset="100%" stop-color="#D5F36A" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#pk-grad)" />
+  <path
+    d="M21 47V17H34.5C41.4036 17 46 21.3726 46 27.5C46 33.6274 41.4036 38 34.5 38H27.5V47H21ZM27.5 32.2H34C37.3137 32.2 39.5 30.25 39.5 27.5C39.5 24.75 37.3137 22.8 34 22.8H27.5V32.2Z"
+    fill="#F6F5EF"
+  />
+  <circle cx="45" cy="45" r="4" fill="#D5F36A" />
+</svg>

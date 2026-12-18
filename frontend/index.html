@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PostKaro — An intelligent social media management platform for modern businesses and creators. Create. Schedule. Publish." />
+    <meta name="theme-color" content="#102C2A" />
+    <title>PostKaro | Create. Schedule. Publish.</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('postkaro-theme') || localStorage.getItem('mhtechin-theme');
+          var isDark =
+            saved === 'dark' ||
+            (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#F6F5EF] dark:bg-[#171A22] text-[#202725] dark:text-[#F4F6F8] antialiased font-sans selection:bg-[#D5F36A]/40 selection:text-[#102C2A] dark:selection:bg-[#D5F36A]/25 dark:selection:text-[#D5F36A]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

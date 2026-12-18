@@ -1,0 +1,351 @@
+// Prisma Schema for MHTECHIN AI Content Management & Social Media Automation Platform
+// Database: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  EMPLOYEE
+  ADMIN
+}
+
+enum ContentStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  PUBLISHED
+}
+
+enum PlatformType {
+  LINKEDIN
+  INSTAGRAM
+  FACEBOOK
+  YOUTUBE
+  EMAIL_NEWSLETTER
+  WEBSITE_NEWSLETTER
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum PublishStatus {
+  NOT_CONNECTED
+  READY
+  QUEUED
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+  RETRYING
+  CANCELLED
+}
+
+enum ActivityAction {
+  USER_LOGIN
+  USER_REGISTER
+  PASSWORD_CHANGED
+  ROLE_PROMOTED
+  ROLE_DEMOTED
+  USER_ACTIVATED
+  USER_DEACTIVATED
+  DRAFT_SAVED
+  CONTENT_SUBMITTED
+  CONTENT_RESUBMITTED
+  CONTENT_APPROVED
+  CONTENT_REJECTED
+  CONTENT_PUBLISHED
+  CONTENT_DELETED
+  ACCOUNT_CONNECTED
+  ACCOUNT_DISCONNECTED
+  MEDIA_UPLOADED
+  MEDIA_DELETED
+}
+
+enum ReviewAction {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  RESUBMITTED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(EMPLOYEE)
+  jobTitle     String    @default("Staff Solutions Architect")
+  avatarUrl    String?   @default("https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face")
+  isActive     Boolean   @default(true)
+  emailVerifiedAt DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  emailVerificationTokens EmailVerificationToken[]
+  refreshTokens       RefreshToken[]
+  passwordResetTokens PasswordResetToken[]
+  authoredContent     ContentItem[]        @relation("ContentAuthor")
+  reviewedContent     ContentItem[]        @relation("ContentReviewer")
+  uploadedMedia       MediaAsset[]
+  connectedAccounts   SocialAccount[]
+  activityLogs        ActivityLog[]
+  notifications       Notification[]
+  submittedReviews    ContentReview[]      @relation("ReviewSubmittedBy")
+  conductedReviews    ContentReview[]      @relation("ReviewReviewer")
+
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+model EmailVerificationToken {
+  id         String    @id @default(uuid())
+  userId     String
+  otpHash    String
+  expiresAt  DateTime
+  verifiedAt DateTime?
+  attempts   Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_verification_tokens")
+}
+
+model RefreshToken {
+  id                  String    @id @default(uuid())
+  userId              String
+  tokenHash           String    @unique
+  expiresAt           DateTime
+  revokedAt           DateTime?
+  replacedByTokenHash String?
+  createdAt           DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenHash])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenHash])
+  @@map("password_reset_tokens")
+}
+
+model ContentItem {
+  id              String        @id @default(uuid())
+  title           String
+  brief           String?       @db.Text
+  status          ContentStatus @default(DRAFT)
+  contentVersion  Int           @default(1)
+  submittedAt     DateTime?
+  authorId        String
+  reviewerId      String?
+  rejectionReason String?       @db.Text
+  approvedAt      DateTime?
+  rejectedAt      DateTime?
+  publishedAt     DateTime?
+  deletedAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  author   User  @relation("ContentAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  reviewer User? @relation("ContentReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  platformContents PlatformContent[]
+  mediaAssets      ContentMedia[]
+  publishingJobs   PublishingJob[]
+  reviews          ContentReview[]
+
+  @@index([status, createdAt])
+  @@index([authorId, status])
+  @@index([deletedAt])
+  @@map("content_items")
+}
+
+model ContentReview {
+  id             String       @id @default(uuid())
+  contentItemId  String
+  contentItem    ContentItem  @relation(fields: [contentItemId], references: [id], onDelete: Restrict)
+  submittedById  String?
+  submittedBy    User?        @relation("ReviewSubmittedBy", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewerId     String?
+  reviewer       User?        @relation("ReviewReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  action         ReviewAction
+  reason         String?      @db.Text
+  contentVersion Int
+  snapshot       Json?
+  createdAt      DateTime     @default(now())
+
+  @@index([contentItemId])
+  @@index([reviewerId])
+  @@index([submittedById])
+  @@map("content_reviews")
+}
+
+model PlatformContent {
+  id            String        @id @default(uuid())
+  contentItemId String
+  platform      PlatformType
+  caption       String?       @db.Text
+  description   String?       @db.Text
+  subject       String?
+  hashtags      String?
+  charLimit     Int           @default(3000)
+  publishStatus PublishStatus @default(NOT_CONNECTED)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  contentItem ContentItem @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+
+  @@unique([contentItemId, platform])
+  @@index([contentItemId])
+  @@index([platform])
+  @@map("platform_contents")
+}
+
+model MediaAsset {
+  id                 String    @id @default(uuid())
+  originalFilename   String
+  mediaType          MediaType
+  mimeType           String?
+  url                String
+  secureUrl          String
+  cloudinaryPublicId String    @unique
+  format             String?
+  bytes              Int
+  sizeFormatted      String
+  width              Int?
+  height             Int?
+  durationSeconds    Float?
+  uploadedById       String
+  createdAt          DateTime  @default(now())
+
+  uploadedBy   User           @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  contentItems ContentMedia[]
+
+  @@index([uploadedById])
+  @@index([mediaType])
+  @@map("media_assets")
+}
+
+model ContentMedia {
+  id            String   @id @default(uuid())
+  contentItemId String
+  mediaAssetId  String
+  orderIndex    Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  contentItem ContentItem @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+  mediaAsset  MediaAsset  @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@unique([contentItemId, mediaAssetId])
+  @@index([contentItemId])
+  @@index([mediaAssetId])
+  @@map("content_media")
+}
+
+model SocialAccount {
+  id                    String       @id @default(uuid())
+  platform              PlatformType
+  accountName           String
+  accountIdentifier     String
+  pageId                String?
+  encryptedAccessToken  String       @db.Text
+  encryptedRefreshToken String?      @db.Text
+  tokenExpiresAt        DateTime?
+  scopes                String?
+  isConnected           Boolean      @default(true)
+  connectedById         String
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  connectedBy    User            @relation(fields: [connectedById], references: [id], onDelete: Restrict)
+  publishingJobs PublishingJob[]
+
+  @@unique([platform, accountIdentifier])
+  @@index([platform, isConnected])
+  @@map("social_accounts")
+}
+
+model PublishingJob {
+  id              String        @id @default(uuid())
+  contentItemId   String
+  platform        PlatformType
+  socialAccountId String?
+  status          PublishStatus @default(READY)
+  scheduledFor    DateTime?
+  publishedAt     DateTime?
+  externalPostId  String?
+  externalPostUrl String?
+  errorMessage    String?       @db.Text
+  retryCount      Int           @default(0)
+  maxRetries      Int           @default(3)
+  responsePayload Json?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  contentItem   ContentItem    @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+  socialAccount SocialAccount? @relation(fields: [socialAccountId], references: [id], onDelete: SetNull)
+
+  @@index([contentItemId])
+  @@index([status, scheduledFor])
+  @@index([platform])
+  @@map("publishing_jobs")
+}
+
+model ActivityLog {
+  id          String         @id @default(uuid())
+  actorId     String
+  action      ActivityAction
+  targetType  String?
+  targetId    String?
+  description String
+  metadata    Json?
+  createdAt   DateTime       @default(now())
+
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([actorId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("activity_logs")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("INFO")
+  isRead    Boolean  @default(false)
+  linkUrl   String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}

@@ -1,0 +1,12 @@
+export const REFRESH_COOKIE_NAME = 'mhtechin_rt';
+
+export const REFRESH_COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+export const PLATFORM_LIMITS = {
+  LINKEDIN: 3000,
+  INSTAGRAM: 2200,
+  FACEBOOK: 5000,
+  YOUTUBE: 5000,
+  EMAIL_NEWSLETTER: 8000,
+  WEBSITE_NEWSLETTER: 10000,
+} as const;
