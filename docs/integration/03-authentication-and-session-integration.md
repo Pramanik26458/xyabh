@@ -1,6 +1,6 @@
 # 03 — Authentication & Session Integration
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 **Status:** Implemented & Verified  
 
@@ -21,8 +21,8 @@ For production and staging verification, two pre-configured accounts exist:
 
 | Role | Email | Password | Access Capabilities |
 |---|---|---|---|
-| **Root Administrator** | `admin@mhtechin.com` | `MHTECHIN_Admin_2026!Secure` | Full administrative access: Review gate, Buffer publishing, channel verification, user management. |
-| **Default Employee** | `alex@mhtechin.com` | `MHTECHIN_Employee_2026!Secure` | Authoring access: Content creation, draft saving, AI generation, review submission. |
+| **Root Administrator** | `admin@postkaro.com` | `PostKaro_Admin_2026!Secure` | Full administrative access: Review gate, Buffer publishing, channel verification, user management. |
+| **Default Employee** | `alex@postkaro.com` | `PostKaro_Employee_2026!Secure` | Authoring access: Content creation, draft saving, AI generation, review submission. |
 
 *Quick login buttons are available on the `/login` screen in development/staging mode.*
 
@@ -41,7 +41,7 @@ The frontend client in `src/services/apiClient.js` implements a bulletproof conc
 3. On refresh failure (e.g., token expired or revoked):
    - The queue is rejected.
    - All stored tokens and user objects are purged from `localStorage`.
-   - A `mhtechin:session_expired` window event is emitted.
+   - A `postkaro:session_expired` window event is emitted.
    - The user is redirected to `/login` with an informative banner.
 
 ---

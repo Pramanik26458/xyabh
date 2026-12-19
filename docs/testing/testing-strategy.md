@@ -1,6 +1,6 @@
 # Testing Strategy & Verification Standards
 
-The MHTECHIN testing architecture balances fast feedback cycles with rigorous regression protection.
+The PostKaro testing architecture balances fast feedback cycles with rigorous regression protection.
 
 ---
 

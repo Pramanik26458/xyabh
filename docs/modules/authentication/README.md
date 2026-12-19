@@ -8,7 +8,7 @@ The Authentication Module provides identity verification, corporate email domain
 - **Name**: `auth`
 - **Location**: `backend/src/modules/auth/`
 - **Status**: **Fully Implemented**
-- **Business Purpose**: Ensures only verified employees with `@mhtechin.com` addresses access corporate content and enforces 2-step verification for all logins.
+- **Business Purpose**: Ensures only verified employees with `@postkaro.com` addresses access corporate content and enforces 2-step verification for all logins.
 
 ---
 
@@ -28,7 +28,7 @@ backend/src/modules/auth/
 
 | Method | Path | Role | Purpose |
 |---|---|---|---|
-| `POST` | `/api/v1/auth/register` | Public | Registers employee account with `@mhtechin.com` email. |
+| `POST` | `/api/v1/auth/register` | Public | Registers employee account with `@postkaro.com` email. |
 | `POST` | `/api/v1/auth/login` | Public | Validates email/password and dispatches 6-digit OTP. |
 | `POST` | `/api/v1/auth/verify-otp` | Public | Verifies 6-digit OTP and issues Access Token + Refresh Cookie. |
 | `POST` | `/api/v1/auth/resend-otp` | Public | Resends 6-digit OTP code to employee email. |
@@ -48,7 +48,7 @@ backend/src/modules/auth/
 
 ## 5. Security & Safeguards
 
-- **Domain Restriction**: Enforces `@mhtechin.com` email domain constraint.
+- **Domain Restriction**: Enforces `@postkaro.com` email domain constraint.
 - **Password Standards**: Minimum 8 chars with uppercase, lowercase, numeric, and special character requirements.
 - **OTP Protection**: Max 5 verification attempts before token invalidation.
 - **Token Reuse Detection**: Presentation of a previously rotated refresh token invalidates all sessions for that user.

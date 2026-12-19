@@ -5,7 +5,7 @@ Base Path: `/api/v1/auth`
 ---
 
 ## 1. Register Employee Account
-Registers a new employee with a `@mhtechin.com` company email address.
+Registers a new employee with a `@postkaro.com` company email address.
 
 - **Method**: `POST`
 - **Path**: `/api/v1/auth/register`
@@ -14,8 +14,8 @@ Registers a new employee with a `@mhtechin.com` company email address.
 ```json
 {
   "name": "Alex Vance",
-  "email": "alex.vance@mhtechin.com",
-  "password": "MHTECHIN_Secret123!"
+  "email": "alex.vance@postkaro.com",
+  "password": "PostKaro_Secret123!"
 }
 ```
 - **Response (201 Created)**:
@@ -24,11 +24,11 @@ Registers a new employee with a `@mhtechin.com` company email address.
   "success": true,
   "message": "Account registered successfully! Please sign in with your company credentials.",
   "data": {
-    "email": "alex.vance@mhtechin.com",
+    "email": "alex.vance@postkaro.com",
     "user": {
       "id": "usr-uuid-1234",
       "name": "Alex Vance",
-      "email": "alex.vance@mhtechin.com",
+      "email": "alex.vance@postkaro.com",
       "role": "EMPLOYEE"
     }
   }
@@ -46,18 +46,18 @@ Validates email and password, generates a 6-digit verification OTP, and dispatch
 - **Request Body**:
 ```json
 {
-  "email": "alex.vance@mhtechin.com",
-  "password": "MHTECHIN_Secret123!"
+  "email": "alex.vance@postkaro.com",
+  "password": "PostKaro_Secret123!"
 }
 ```
 - **Response (200 OK)**:
 ```json
 {
   "success": true,
-  "message": "Verification OTP sent to alex.vance@mhtechin.com. Code valid for 10 minutes.",
+  "message": "Verification OTP sent to alex.vance@postkaro.com. Code valid for 10 minutes.",
   "data": {
     "requiresOtp": true,
-    "email": "alex.vance@mhtechin.com"
+    "email": "alex.vance@postkaro.com"
   }
 }
 ```
@@ -73,12 +73,12 @@ Verifies the 6-digit OTP code and issues an access token and HttpOnly refresh co
 - **Request Body**:
 ```json
 {
-  "email": "alex.vance@mhtechin.com",
+  "email": "alex.vance@postkaro.com",
   "otp": "482910"
 }
 ```
 - **Response (200 OK)**:
-- **Set-Cookie**: `mhtechin_refresh_token=<token>; Path=/; HttpOnly; SameSite=Lax`
+- **Set-Cookie**: `postkaro_refresh_token=<token>; Path=/; HttpOnly; SameSite=Lax`
 ```json
 {
   "success": true,
@@ -88,7 +88,7 @@ Verifies the 6-digit OTP code and issues an access token and HttpOnly refresh co
     "user": {
       "id": "usr-uuid-1234",
       "name": "Alex Vance",
-      "email": "alex.vance@mhtechin.com",
+      "email": "alex.vance@postkaro.com",
       "role": "EMPLOYEE",
       "jobTitle": "Staff Solutions Architect"
     }
@@ -103,7 +103,7 @@ Rotates the refresh token and issues a new access token using the HttpOnly cooki
 
 - **Method**: `POST`
 - **Path**: `/api/v1/auth/refresh`
-- **Authentication**: Requires `mhtechin_refresh_token` cookie
+- **Authentication**: Requires `postkaro_refresh_token` cookie
 - **Response (200 OK)**:
 ```json
 {
@@ -144,7 +144,7 @@ Revokes the refresh token in PostgreSQL and clears the browser cookie.
     "user": {
       "id": "usr-uuid-1234",
       "name": "Alex Vance",
-      "email": "alex.vance@mhtechin.com",
+      "email": "alex.vance@postkaro.com",
       "role": "EMPLOYEE",
       "jobTitle": "Staff Solutions Architect",
       "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb"

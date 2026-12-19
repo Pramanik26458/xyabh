@@ -1,6 +1,6 @@
 # Employee Dashboard
 
-The Employee Dashboard (`frontend/src/pages/DashboardPage.jsx`) serves as the central command center for content creators and employees upon logging into the MHTECHIN platform.
+The Employee Dashboard (`frontend/src/pages/DashboardPage.jsx`) serves as the central command center for content creators and employees upon logging into the PostKaro platform.
 
 ---
 

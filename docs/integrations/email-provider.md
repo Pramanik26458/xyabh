@@ -1,6 +1,6 @@
 # Email Provider & Nodemailer SMTP Integration
 
-The platform uses **Nodemailer** configured with SMTP transport to deliver verification OTPs to `@mhtechin.com` corporate email addresses.
+The platform uses **Nodemailer** configured with SMTP transport to deliver verification OTPs to `@postkaro.com` corporate email addresses.
 
 ---
 
@@ -17,9 +17,9 @@ The platform uses **Nodemailer** configured with SMTP transport to deliver verif
 # Required in backend/.env:
 SMTP_HOST=smtp.gmail.com (or corporate SMTP host)
 SMTP_PORT=587
-SMTP_USER=no-reply@mhtechin.com
+SMTP_USER=no-reply@postkaro.com
 SMTP_PASS=your_smtp_app_password
-SMTP_FROM=no-reply@mhtechin.com
+SMTP_FROM=no-reply@postkaro.com
 ```
 
 ---

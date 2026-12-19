@@ -1,6 +1,6 @@
-# MHTECHIN REST API Documentation
+# PostKaro REST API Documentation
 
-This directory provides comprehensive, endpoint-level API specifications for all modules in the MHTECHIN platform.
+This directory provides comprehensive, endpoint-level API specifications for all modules in the PostKaro platform.
 
 ---
 
@@ -11,7 +11,7 @@ This directory provides comprehensive, endpoint-level API specifications for all
 - **Content-Type**: `application/json` (or `multipart/form-data` for media uploads)
 - **Authentication**:
   - Access Token: Transmitted via HTTP `Authorization` header as `Bearer <token>`
-  - Refresh Token: Transmitted via HttpOnly cookie `mhtechin_refresh_token` with `withCredentials: true`
+  - Refresh Token: Transmitted via HttpOnly cookie `postkaro_refresh_token` with `withCredentials: true`
 - **Response Format**:
   - Success: `{ "success": true, "data": { ... }, "message": "..." }`
   - Error: `{ "success": false, "error": { "code": "...", "message": "...", "details": { ... } } }`

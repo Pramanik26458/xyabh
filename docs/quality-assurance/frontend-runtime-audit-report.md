@@ -1,6 +1,6 @@
 # Frontend Runtime-Error Audit & Quality Assurance Report
 
-**Project:** MHTECHIN AI-Powered Social Media Management Platform  
+**Project:** PostKaro AI-Powered Social Media Management Platform  
 **Target Environment:** Production Frontend (React 18 + Vite + Tailwind CSS + Zustand)  
 **Audit Scope:** Complete AST analysis, component lifecycle verification, React hook audit, concurrency safeguards, and API response integration.  
 **Date:** November 2026  
@@ -46,7 +46,7 @@ All discovered runtime defects, missing imports, unhandled rejections, and state
 * **Resolution:**
   - Added `processingId` lock state to `AdminReviewPage.jsx` to disable action buttons and reject incoming concurrent clicks while a request is in flight.
   - Passed `item.contentVersion` into `handleApprove` and `item.contentVersion` into `handleConfirmReject`.
-  - Updated [src/services/contentApi.js](file:///c:/Users/CODE/Desktop/MHTECHIN/Frontend/src/services/contentApi.js) so `approveContent` and `rejectContent` forward `{ expectedVersion }` in the POST body to `/api/v1/content/:id/approve` and `/api/v1/content/:id/reject`.
+  - Updated [src/services/contentApi.js](file:///c:/Users/CODE/Desktop/PostKaro/Frontend/src/services/contentApi.js) so `approveContent` and `rejectContent` forward `{ expectedVersion }` in the POST body to `/api/v1/content/:id/approve` and `/api/v1/content/:id/reject`.
   - Added automated review queue refresh via `await fetchItems()` upon decision completion.
 
 ### 3.3 Duplicate Submissions in Content Studio

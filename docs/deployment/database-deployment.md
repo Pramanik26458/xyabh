@@ -10,7 +10,7 @@ This guide details running PostgreSQL in staging and production environments (e.
 - **Extensions**: `uuid-ossp` or native `gen_random_uuid()`.
 - **SSL Connection**: Enforce `sslmode=require` in production `DATABASE_URL`:
   ```env
-  DATABASE_URL="postgresql://user:pass@db.example.com:5432/mhtechin_cms?schema=public&sslmode=require"
+  DATABASE_URL="postgresql://user:pass@db.example.com:5432/postkaro_cms?schema=public&sslmode=require"
   ```
 
 ---

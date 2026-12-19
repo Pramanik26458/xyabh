@@ -1,6 +1,6 @@
-# MHTECHIN System Architecture Documentation
+# PostKaro System Architecture Documentation
 
-Welcome to the Architectural Documentation for the **MHTECHIN AI Social Media Content Management & Automation Platform**.
+Welcome to the Architectural Documentation for the **PostKaro AI Social Media Content Management & Automation Platform**.
 
 This directory documents the structural foundations, architectural decision records (ADRs), end-to-end data pipelines, and security mechanisms governing the system.
 
@@ -22,4 +22,4 @@ This directory documents the structural foundations, architectural decision reco
 1. **Decoupled Root-Level Isolation**: The frontend client and backend API operate in separate root-level directories (`frontend/` and `backend/`), ensuring distinct dependency trees, separate Docker/CI configurations, and isolated runtime lifecycles.
 2. **Modular Monolith Backend**: Domain modules (`auth`, `users`, `content`, `media`, `ai`, `publishing`, `notifications`, `email`) are packaged as autonomous modules under `backend/src/modules/` with strict controller-service-repository layered boundaries.
 3. **Optimistic Concurrency & Auditability**: Content transitions maintain version counters (`contentVersion`), immutable review snapshots in JSON format, and append-only activity audit logging.
-4. **Security by Design**: Principle of least privilege enforced through Express RBAC middleware, company email domain restriction (`@mhtechin.com`), and two-step verification for sensitive operations.
+4. **Security by Design**: Principle of least privilege enforced through Express RBAC middleware, company email domain restriction (`@postkaro.com`), and two-step verification for sensitive operations.

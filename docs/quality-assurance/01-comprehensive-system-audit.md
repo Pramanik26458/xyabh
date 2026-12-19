@@ -1,6 +1,6 @@
 # 01 — Comprehensive System Audit Report
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 **Auditor:** Full-Stack Reliability & QA Engineering  
 

@@ -1,6 +1,6 @@
 # User & Role Management Module
 
-The User Management Module provides directory listings, role administration, and account status controls for MHTECHIN employees.
+The User Management Module provides directory listings, role administration, and account status controls for PostKaro employees.
 
 ---
 

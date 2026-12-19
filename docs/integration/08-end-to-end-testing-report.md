@@ -1,6 +1,6 @@
 # 08 — End-to-End Testing & Verification Report
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 **Status:** All Automated Tests Passing  
 
@@ -29,7 +29,7 @@
 ## 2. Manual End-to-End Verification Scenarios
 
 ### Scenario 1: Employee Auth & Content Creation
-- **Action:** Log in as `alex@mhtechin.com`.
+- **Action:** Log in as `alex@postkaro.com`.
 - **Expected:** Access granted to Dashboard, Content Studio, and My Content. Admin Review tab hidden.
 - **Result:** Verified. Navigation adapts to `EMPLOYEE` role. Drafts save to PostgreSQL.
 
@@ -44,7 +44,7 @@
 - **Result:** Verified. Item appears in Admin Review queue.
 
 ### Scenario 4: Admin Review & Governance Gate
-- **Action:** Log in as `admin@mhtechin.com`, open `/admin-review`.
+- **Action:** Log in as `admin@postkaro.com`, open `/admin-review`.
 - **Expected:** View pending submission diffs, click Approve or Reject with feedback.
 - **Result:** Verified. Version conflicts prevent stale approvals. Approved items transition to `APPROVED`.
 

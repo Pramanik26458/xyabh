@@ -8,7 +8,7 @@ import { Role } from '@prisma/client';
 
 const app = createApp();
 
-describe('MHTECHIN Company Registration, Email OTP Verification & Role Management Integration Tests', () => {
+describe('PostKaro Company Registration, Email OTP Verification & Role Management Integration Tests', () => {
   const runTag = `auth_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
 
   const createdUserIds: string[] = [];
@@ -20,8 +20,8 @@ describe('MHTECHIN Company Registration, Email OTP Verification & Role Managemen
     await prisma.$queryRaw`SELECT 1 as live_check`;
 
     // 2. Create an admin user for admin endpoints tests
-    const adminEmail = `admin_${runTag}@mhtechin.com`;
-    const passwordHash = await hashPassword('MHTECHIN_Admin_2026!Secure');
+    const adminEmail = `admin_${runTag}@postkaro.com`;
+    const passwordHash = await hashPassword('PostKaro_Admin_2026!Secure');
     const admin = await prisma.user.create({
       data: {
         name: `Admin (${runTag})`,
@@ -104,7 +104,7 @@ describe('MHTECHIN Company Registration, Email OTP Verification & Role Managemen
         .post('/api/v1/auth/register')
         .send({
           name: 'Mismatched User',
-          email: `mismatch_${runTag}@mhtechin.com`,
+          email: `mismatch_${runTag}@postkaro.com`,
           password: 'Password123!Secure',
           confirmPassword: 'DifferentPassword!1',
         });
@@ -113,15 +113,15 @@ describe('MHTECHIN Company Registration, Email OTP Verification & Role Managemen
       expect(res.body.success).toBe(false);
     });
 
-    it('should successfully register a valid @mhtechin.com email directly as active EMPLOYEE without registration OTP', async () => {
-      const targetEmail = `new_emp_${runTag}@mhtechin.com`;
+    it('should successfully register a valid @postkaro.com email directly as active EMPLOYEE without registration OTP', async () => {
+      const targetEmail = `new_emp_${runTag}@postkaro.com`;
       const res = await request(app)
         .post('/api/v1/auth/register')
         .send({
           name: 'New Company Employee',
           email: targetEmail,
-          password: 'MHTECHIN_Emp_2026!Secure',
-          confirmPassword: 'MHTECHIN_Emp_2026!Secure',
+          password: 'PostKaro_Emp_2026!Secure',
+          confirmPassword: 'PostKaro_Emp_2026!Secure',
           role: 'ADMIN', // Injection attempt: must be ignored/enforced to EMPLOYEE
         });
 
@@ -139,7 +139,7 @@ describe('MHTECHIN Company Registration, Email OTP Verification & Role Managemen
   });
 
   describe('2. Login Credentials Validation & OTP Dispatch', () => {
-    const testEmail = `login_target_${runTag}@mhtechin.com`;
+    const testEmail = `login_target_${runTag}@postkaro.com`;
     const password = 'TargetPass_2026!Secure';
     let targetUser: any;
 
@@ -194,7 +194,7 @@ describe('MHTECHIN Company Registration, Email OTP Verification & Role Managemen
   });
 
   describe('3. Login OTP Verification & Session Issuance', () => {
-    const testEmail = `otp_target_${runTag}@mhtechin.com`;
+    const testEmail = `otp_target_${runTag}@postkaro.com`;
     const password = 'TargetPass_2026!Secure';
     let targetUser: any;
 
@@ -275,7 +275,7 @@ describe('MHTECHIN Company Registration, Email OTP Verification & Role Managemen
   });
 
   describe('4. Resend Login OTP & Cooldown Enforcement', () => {
-    const resendEmail = `resend_test_${runTag}@mhtechin.com`;
+    const resendEmail = `resend_test_${runTag}@postkaro.com`;
     const password = 'ResendPassword!123';
 
     beforeAll(async () => {
@@ -312,7 +312,7 @@ describe('MHTECHIN Company Registration, Email OTP Verification & Role Managemen
     let employeeToken: string;
 
     beforeAll(async () => {
-      const email = `manageable_emp_${runTag}@mhtechin.com`;
+      const email = `manageable_emp_${runTag}@postkaro.com`;
       await request(app)
         .post('/api/v1/auth/register')
         .send({

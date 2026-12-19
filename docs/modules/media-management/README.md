@@ -28,7 +28,7 @@ backend/src/modules/media/
 
 - **Allowed Image Formats**: JPEG, PNG, WebP, GIF (Max size: **15MB**)
 - **Allowed Video Formats**: MP4, MOV, WebM (Max size: **100MB**)
-- **Storage Provider**: Cloudinary CDN (Folder: `mhtechin_cms/content`)
+- **Storage Provider**: Cloudinary CDN (Folder: `postkaro_cms/content`)
 - **Metadata Captured**: Original filename, MIME type, format, byte size, width, height, duration (for video), and public secure URL.
 
 ---

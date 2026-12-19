@@ -24,7 +24,7 @@ A list of pre-configured corporate prompt pills enables one-click inquiries:
 - *"Write an engaging LinkedIn post about our new Autonomous AI Agents service"*
 - *"Generate a technical newsletter summary on Kubernetes cost optimization"*
 - *"Suggest 5 viral tech hashtags for cloud architecture & DevOps"*
-- *"Create an Instagram caption highlighting MHTECHIN's engineering culture"*
+- *"Create an Instagram caption highlighting PostKaro's engineering culture"*
 - *"Draft a YouTube video description for an enterprise API security tutorial"*
 
 ---

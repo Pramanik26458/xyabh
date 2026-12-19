@@ -1,6 +1,6 @@
 # Testing & Quality Assurance Documentation
 
-This directory details the automated testing pyramid, test suites, integration test patterns, and test execution commands for the MHTECHIN platform.
+This directory details the automated testing pyramid, test suites, integration test patterns, and test execution commands for the PostKaro platform.
 
 ---
 

@@ -1,6 +1,6 @@
 # 01 — Full-Stack Frontend & Backend Architecture
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 **Status:** Completed & Operational  
 
@@ -8,7 +8,7 @@
 
 ## 1. System Overview
 
-The MHTECHIN platform is an integrated, enterprise-grade multi-platform social media publishing and workflow orchestration system. The frontend and backend communicate over HTTP/REST and Server-Sent Events, backed by PostgreSQL 18, Cloudinary media storage, Groq LLM inference, Tavily search research, and Buffer GraphQL publishing.
+The PostKaro platform is an integrated, enterprise-grade multi-platform social media publishing and workflow orchestration system. The frontend and backend communicate over HTTP/REST and Server-Sent Events, backed by PostgreSQL 18, Cloudinary media storage, Groq LLM inference, Tavily search research, and Buffer GraphQL publishing.
 
 ```
 +-----------------------------------------------------------------------+
@@ -85,5 +85,5 @@ Frontend/
 
 1. **Authentication:** Bearer token transmitted in HTTP `Authorization: Bearer <accessToken>` header.
 2. **Auto-Refresh Interceptor:** When an access token expires (401 response), `apiClient.js` queues concurrent requests, calls `/api/v1/auth/refresh` using the stored refresh token, updates state, and replays failed calls without user disruption.
-3. **Session Expiry Broadcast:** If the refresh token is invalid or expired, a custom event `mhtechin:session_expired` triggers a global clean logout and redirects to `/login`.
+3. **Session Expiry Broadcast:** If the refresh token is invalid or expired, a custom event `postkaro:session_expired` triggers a global clean logout and redirects to `/login`.
 4. **Publishing Execution:** The publishing workflow is executed synchronously from the Admin interface to Buffer's public GraphQL API, persisting `PublishingJob` and `PlatformContent` statuses in PostgreSQL.

@@ -1,7 +1,7 @@
 {
-  "name": "mhtechin-cms-backend",
+  "name": "postkaro-cms-backend",
   "version": "1.0.0",
-  "description": "Enterprise Social Media Content Management & Automation Backend for MHTECHIN",
+  "description": "Enterprise Social Media Content Management & Automation Backend for PostKaro",
   "main": "dist/src/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

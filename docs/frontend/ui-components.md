@@ -1,6 +1,6 @@
 # UI Components & Design System
 
-The MHTECHIN platform utilizes a clean, modern, enterprise design system built on **Tailwind CSS**, **Lucide React** icons, and custom modular UI components.
+The PostKaro platform utilizes a clean, modern, enterprise design system built on **Tailwind CSS**, **Lucide React** icons, and custom modular UI components.
 
 ---
 

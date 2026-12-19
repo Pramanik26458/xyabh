@@ -1,6 +1,6 @@
 # Entity-Relationship Diagrams (ERD)
 
-This document visualizes the relational schema of the MHTECHIN platform.
+This document visualizes the relational schema of the PostKaro platform.
 
 ---
 

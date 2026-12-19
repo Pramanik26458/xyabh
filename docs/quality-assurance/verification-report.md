@@ -10,7 +10,7 @@ This document records the exact command outputs and verification evidence for al
 - **Command**: `cd frontend && npm run build`
 - **Output**:
 ```text
-> mhtechin-content-dashboard@1.0.0 build
+> postkaro-content-dashboard@1.0.0 build
 > vite build
 
 vite v5.4.21 building for production...
@@ -29,7 +29,7 @@ Exit code: 0
 - **Command**: `cd backend && npm run build`
 - **Output**:
 ```text
-> mhtechin-cms-backend@1.0.0 build
+> postkaro-cms-backend@1.0.0 build
 > tsc
 Exit code: 0
 ```

@@ -43,7 +43,7 @@ export const uploadBufferToCloudinary = (
     const isVideo = options.resource_type === 'video';
     const uploadStream = cloudinary.uploader.upload_stream(
       {
-        folder: options.folder || 'mhtechin_cms/content',
+        folder: options.folder || 'postkaro_cms/content',
         resource_type: options.resource_type || 'auto',
         timeout: 120000,
         ...(!isVideo

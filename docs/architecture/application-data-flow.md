@@ -1,6 +1,6 @@
 # Application Data Flow
 
-This document outlines the primary data lifecycles, state transitions, and integration sequences across the MHTECHIN platform.
+This document outlines the primary data lifecycles, state transitions, and integration sequences across the PostKaro platform.
 
 ---
 
@@ -36,7 +36,7 @@ sequenceDiagram
     AuthService->>DB: Verify OTP hash, expiry & attempts (< 5)
     AuthService->>AuthService: Generate Access Token (15m) & Refresh Token (7d)
     AuthService->>DB: Persist hashed Refresh Token
-    AuthService-->>UI: 200 OK { accessToken, user } + Set-Cookie: mhtechin_refresh_token
+    AuthService-->>UI: 200 OK { accessToken, user } + Set-Cookie: postkaro_refresh_token
     UI->>UI: Store access token, update useAuthStore
 ```
 

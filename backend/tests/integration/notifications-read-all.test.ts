@@ -27,11 +27,11 @@ describe('Notification "Read All" & User Isolation Real PostgreSQL Integration T
     await prisma.$queryRaw`SELECT 1 as live_check`;
 
     // 2. Seed Employee A
-    const passHashA = await hashPassword('MHTECHIN_EmpAPass!#');
+    const passHashA = await hashPassword('PostKaro_EmpAPass!#');
     const userA = await prisma.user.create({
       data: {
         name: `Employee A (${runTag})`,
-        email: `emp_a_${runTag}@mhtechin.test`,
+        email: `emp_a_${runTag}@postkaro.test`,
         passwordHash: passHashA,
         role: Role.EMPLOYEE,
         jobTitle: 'Cloud Solutions Specialist',
@@ -48,11 +48,11 @@ describe('Notification "Read All" & User Isolation Real PostgreSQL Integration T
     });
 
     // 3. Seed Employee B
-    const passHashB = await hashPassword('MHTECHIN_EmpBPass!#');
+    const passHashB = await hashPassword('PostKaro_EmpBPass!#');
     const userB = await prisma.user.create({
       data: {
         name: `Employee B (${runTag})`,
-        email: `emp_b_${runTag}@mhtechin.test`,
+        email: `emp_b_${runTag}@postkaro.test`,
         passwordHash: passHashB,
         role: Role.EMPLOYEE,
         jobTitle: 'Frontend Developer',
@@ -69,11 +69,11 @@ describe('Notification "Read All" & User Isolation Real PostgreSQL Integration T
     });
 
     // 4. Seed Admin
-    const passHashAdmin = await hashPassword('MHTECHIN_AdminPass!#');
+    const passHashAdmin = await hashPassword('PostKaro_AdminPass!#');
     const userAdmin = await prisma.user.create({
       data: {
         name: `Admin User (${runTag})`,
-        email: `admin_${runTag}@mhtechin.test`,
+        email: `admin_${runTag}@postkaro.test`,
         passwordHash: passHashAdmin,
         role: Role.ADMIN,
         jobTitle: 'Platform Administrator',

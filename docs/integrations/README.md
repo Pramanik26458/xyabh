@@ -1,6 +1,6 @@
 # External Integrations Documentation
 
-This directory details all third-party cloud services, APIs, SDKs, and social publishing integrations utilized by the MHTECHIN platform.
+This directory details all third-party cloud services, APIs, SDKs, and social publishing integrations utilized by the PostKaro platform.
 
 ---
 
@@ -13,7 +13,7 @@ This directory details all third-party cloud services, APIs, SDKs, and social pu
 | [Tavily Search](tavily.md) | Tavily AI Search API | Live web search research, fact verification, URLs | **Fully Functional** |
 | [Cloudinary](cloudinary.md) | Cloudinary v2 SDK | Image & video media CDN upload, streaming storage | **Fully Functional** |
 | [Buffer](buffer.md) | Buffer GraphQL API | Multi-channel social post creation & scheduling | **Fully Functional** |
-| [Email Provider](email-provider.md) | Nodemailer SMTP | 6-digit verification OTP delivery to `@mhtechin.com` | **Fully Functional** |
+| [Email Provider](email-provider.md) | Nodemailer SMTP | 6-digit verification OTP delivery to `@postkaro.com` | **Fully Functional** |
 | [Instagram](instagram.md) | Via Buffer Channel Integration | Publishing posts, captions, hashtags | **Fully Functional via Buffer** |
 | [Facebook](facebook.md) | Via Buffer Channel Integration | Publishing posts to Facebook Business Pages | **Fully Functional via Buffer** |
 | [LinkedIn](linkedin.md) | Direct OAuth2 / Via Buffer | Publishing thought leadership articles | **Configured / Scaffolded** |

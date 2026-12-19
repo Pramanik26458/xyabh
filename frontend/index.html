@@ -10,7 +10,7 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('postkaro-theme') || localStorage.getItem('mhtechin-theme');
+          var saved = localStorage.getItem('postkaro-theme') || localStorage.getItem('postkaro-theme');
           var isDark =
             saved === 'dark' ||
             (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);

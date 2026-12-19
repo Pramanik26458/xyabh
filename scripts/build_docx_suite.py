@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MHTECHIN Platform - DOCX Documentation Suite Generator
+PostKaro Platform - DOCX Documentation Suite Generator
 Converts structured Markdown documentation into enterprise-styled Microsoft Word (.docx) documents.
 """
 
@@ -15,7 +15,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 
 # --- Color Palette ---
-COLOR_PRIMARY_HEX = "0052A3"     # MHTECHIN Deep Blue
+COLOR_PRIMARY_HEX = "0052A3"     # PostKaro Deep Blue
 COLOR_SECONDARY_HEX = "1E293B"   # Dark Slate Heading
 COLOR_TEXT_HEX = "334155"        # Slate Body Text
 COLOR_MUTED_HEX = "64748B"       # Muted Metadata
@@ -374,7 +374,7 @@ def add_document_header(doc, title, doc_num, subtitle="Technical Architecture & 
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(2)
 
-    r_pre = p.add_run("MHTECHIN PLATFORM DOCUMENTATION  •  DOC-" + doc_num + "\n")
+    r_pre = p.add_run("PostKaro PLATFORM DOCUMENTATION  •  DOC-" + doc_num + "\n")
     r_pre.font.name = "Calibri"
     r_pre.font.size = Pt(8.5)
     r_pre.font.color.rgb = RGBColor(0xBA, 0xE6, 0xFD)
@@ -398,7 +398,7 @@ def add_document_header(doc, title, doc_num, subtitle="Technical Architecture & 
     meta_p.paragraph_format.line_spacing = 1.1
 
     r_meta = meta_p.add_run(
-        "Platform: MHTECHIN AI Social Media Content Management   |   "
+        "Platform: PostKaro AI Social Media Content Management   |   "
         "Classification: Enterprise Confidential   |   "
         "Date: November 2026   |   Version: 1.0"
     )
@@ -417,7 +417,7 @@ def add_document_header(doc, title, doc_num, subtitle="Technical Architecture & 
         footer = section.footer
         f_p = footer.paragraphs[0]
         f_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        f_run = f_p.add_run("MHTECHIN AI Social Media Platform  •  Confidential")
+        f_run = f_p.add_run("PostKaro AI Social Media Platform  •  Confidential")
         f_run.font.name = "Calibri"
         f_run.font.size = Pt(8)
         f_run.font.color.rgb = RGB_MUTED
@@ -450,7 +450,7 @@ def main():
         {
             "filename": "00-Project-Overview.docx",
             "doc_num": "00",
-            "title": "MHTECHIN Platform - Project Overview & Business Requirements",
+            "title": "PostKaro Platform - Project Overview & Business Requirements",
             "subtitle": "Executive Summary, Business Problem, Core Capabilities & User Roles",
             "sources": [
                 "README.md",
@@ -461,7 +461,7 @@ def main():
         {
             "filename": "01-System-Architecture.docx",
             "doc_num": "01",
-            "title": "MHTECHIN Platform - System Architecture & Technical Specifications",
+            "title": "PostKaro Platform - System Architecture & Technical Specifications",
             "subtitle": "Distributed Topology, ADR Records, Data Flow & Security Modeling",
             "sources": [
                 "docs/architecture/system-overview.md",
@@ -473,7 +473,7 @@ def main():
         {
             "filename": "02-Frontend-Documentation.docx",
             "doc_num": "02",
-            "title": "MHTECHIN Platform - Frontend Subsystems & Client Architecture",
+            "title": "PostKaro Platform - Frontend Subsystems & Client Architecture",
             "subtitle": "React 18 SPA, Vite, Zustand State Stores, Route Guards & UI System",
             "sources": [
                 "frontend/README.md",
@@ -497,7 +497,7 @@ def main():
         {
             "filename": "03-Backend-Documentation.docx",
             "doc_num": "03",
-            "title": "MHTECHIN Platform - Backend Architecture & REST API Service Guide",
+            "title": "PostKaro Platform - Backend Architecture & REST API Service Guide",
             "subtitle": "Express Modular Monolith, TypeScript, Middleware, Zod & Pino Logging",
             "sources": [
                 "backend/README.md",
@@ -514,8 +514,8 @@ def main():
         {
             "filename": "04-Authentication-and-User-Management.docx",
             "doc_num": "04",
-            "title": "MHTECHIN Platform - Authentication & User Role Administration",
-            "subtitle": "Domain Gate (@mhtechin.com), 2-Step OTP, JWT Rotation & Last-Admin Guard",
+            "title": "PostKaro Platform - Authentication & User Role Administration",
+            "subtitle": "Domain Gate (@postkaro.com), 2-Step OTP, JWT Rotation & Last-Admin Guard",
             "sources": [
                 "docs/modules/authentication/README.md",
                 "docs/modules/user-management/README.md",
@@ -527,7 +527,7 @@ def main():
         {
             "filename": "05-Content-Management.docx",
             "doc_num": "05",
-            "title": "MHTECHIN Platform - Content Management & Multi-Platform Authoring",
+            "title": "PostKaro Platform - Content Management & Multi-Platform Authoring",
             "subtitle": "Multi-Platform Copy Adaptations, Character Limits & Draft Lifecycles",
             "sources": [
                 "docs/modules/content-management/README.md",
@@ -538,7 +538,7 @@ def main():
         {
             "filename": "06-AI-Content-Generation.docx",
             "doc_num": "06",
-            "title": "MHTECHIN Platform - AI Content Studio & Web Research Integration",
+            "title": "PostKaro Platform - AI Content Studio & Web Research Integration",
             "subtitle": "Groq Cloud LLMs, LangChain Structured Outputs & Tavily Web Search",
             "sources": [
                 "docs/modules/ai-content-generation/README.md",
@@ -551,7 +551,7 @@ def main():
         {
             "filename": "07-Approval-Workflow.docx",
             "doc_num": "07",
-            "title": "MHTECHIN Platform - Editorial Review & Approval Workflow",
+            "title": "PostKaro Platform - Editorial Review & Approval Workflow",
             "subtitle": "Admin Queue, Concurrency Locking (expectedVersion) & Audit Snapshots",
             "sources": [
                 "docs/modules/approval-workflow/README.md",
@@ -562,7 +562,7 @@ def main():
         {
             "filename": "08-Notifications-Subsystem.docx",
             "doc_num": "08",
-            "title": "MHTECHIN Platform - In-App Notification System",
+            "title": "PostKaro Platform - In-App Notification System",
             "subtitle": "Persistent Alerts, Unread Counters, Review Triggers & Ownership Guards",
             "sources": [
                 "docs/modules/notifications/README.md",
@@ -573,7 +573,7 @@ def main():
         {
             "filename": "09-Media-Management.docx",
             "doc_num": "09",
-            "title": "MHTECHIN Platform - Media Management & Cloudinary CDN Integration",
+            "title": "PostKaro Platform - Media Management & Cloudinary CDN Integration",
             "subtitle": "Buffer Upload Streaming, MIME Verification, Size Limits & Asset Linking",
             "sources": [
                 "docs/modules/media-management/README.md",
@@ -584,7 +584,7 @@ def main():
         {
             "filename": "10-Publishing-and-Buffer.docx",
             "doc_num": "10",
-            "title": "MHTECHIN Platform - Social Media Publishing & Buffer Integration",
+            "title": "PostKaro Platform - Social Media Publishing & Buffer Integration",
             "subtitle": "Buffer GraphQL API, Channel Verification, Facebook/Instagram & Scheduling",
             "sources": [
                 "docs/modules/publishing/README.md",
@@ -597,7 +597,7 @@ def main():
         {
             "filename": "11-Analytics-and-Reporting.docx",
             "doc_num": "11",
-            "title": "MHTECHIN Platform - Analytics Engine & Performance Tracking",
+            "title": "PostKaro Platform - Analytics Engine & Performance Tracking",
             "subtitle": "Engagement Aggregation, Post Reach Metrics & Future Roadmap Specifications",
             "sources": [
                 "docs/modules/analytics/README.md",
@@ -606,7 +606,7 @@ def main():
         {
             "filename": "12-Database-Documentation.docx",
             "doc_num": "12",
-            "title": "MHTECHIN Platform - PostgreSQL Database & Prisma Schema Reference",
+            "title": "PostKaro Platform - PostgreSQL Database & Prisma Schema Reference",
             "subtitle": "Relational Data Models, ER Diagrams, Migration History & DB Operations",
             "sources": [
                 "docs/database/README.md",
@@ -620,7 +620,7 @@ def main():
         {
             "filename": "13-API-Reference.docx",
             "doc_num": "13",
-            "title": "MHTECHIN Platform - Complete REST API Endpoint Reference",
+            "title": "PostKaro Platform - Complete REST API Endpoint Reference",
             "subtitle": "HTTP Contracts, Payloads, Status Codes, Envelopes & Error Definitions",
             "sources": [
                 "docs/api/README.md",
@@ -638,7 +638,7 @@ def main():
         {
             "filename": "14-External-Integrations.docx",
             "doc_num": "14",
-            "title": "MHTECHIN Platform - External Cloud Integrations & SDKs",
+            "title": "PostKaro Platform - External Cloud Integrations & SDKs",
             "subtitle": "Groq, LangChain, Tavily, Cloudinary, Buffer, Meta, Google & Redis",
             "sources": [
                 "docs/integrations/README.md",
@@ -658,7 +658,7 @@ def main():
         {
             "filename": "15-Deployment-Guide.docx",
             "doc_num": "15",
-            "title": "MHTECHIN Platform - Deployment, DevOps & Production Guide",
+            "title": "PostKaro Platform - Deployment, DevOps & Production Guide",
             "subtitle": "Local Onboarding, Environment Reference, Docker, PM2 & 25-Point Checklist",
             "sources": [
                 "docs/deployment/README.md",
@@ -674,7 +674,7 @@ def main():
         {
             "filename": "16-Testing-and-QA.docx",
             "doc_num": "16",
-            "title": "MHTECHIN Platform - Testing Strategy & Quality Assurance Audit",
+            "title": "PostKaro Platform - Testing Strategy & Quality Assurance Audit",
             "subtitle": "Pyramid Overview, Mock vs Real Postgres Suites, Verification Proofs & Roadmap",
             "sources": [
                 "docs/testing/README.md",
@@ -694,7 +694,7 @@ def main():
     ]
 
     print("=" * 70)
-    print("MHTECHIN Platform - Building DOCX Documentation Suite (00 to 16)")
+    print("PostKaro Platform - Building DOCX Documentation Suite (00 to 16)")
     print("=" * 70)
 
     for spec in doc_specs:

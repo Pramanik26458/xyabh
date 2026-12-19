@@ -1,5 +1,5 @@
 # ==============================================================================
-# MHTECHIN AI Social Media Management Platform - Root Git Ignore
+# PostKaro AI Social Media Management Platform - Root Git Ignore
 # ==============================================================================
 
 # Dependencies
@@ -49,8 +49,24 @@ backend/prisma/*.db-journal
 .temp/
 .tmp/
 tmp/
+uploads/
+backend/uploads/
 .vite/
 frontend/.vite/
+.eslintcache
+*.tsbuildinfo
+*.local
+
+# Python (Utility Scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Security & Certificates
+*.pem
+*.key
 
 # OS-Generated Files
 .DS_Store

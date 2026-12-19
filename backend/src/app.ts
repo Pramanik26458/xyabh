@@ -71,7 +71,7 @@ export const createApp = () => {
     res.json({
       status: 'UP',
       timestamp: new Date().toISOString(),
-      service: 'MHTECHIN Content Management Backend',
+      service: 'PostKaro Content Management Backend',
     });
   });
   app.use(`${apiPrefix}/auth`, authRoutes);

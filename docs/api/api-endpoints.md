@@ -2,7 +2,7 @@
 
 ## 1. Overview & Base Conventions
 
-- **Base URL**: `https://api.mhtechin.com/api/v1` (Production) or `http://localhost:5000/api/v1` (Local Development)
+- **Base URL**: `https://api.postkaro.com/api/v1` (Production) or `http://localhost:5000/api/v1` (Local Development)
 - **Content-Type**: `application/json` (except file uploads which use `multipart/form-data`)
 - **Authentication**: Bearer Token in `Authorization` header (`Authorization: Bearer <jwt_access_token>`)
 - **Standard Success Response Format**:

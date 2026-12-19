@@ -9,7 +9,7 @@ This document provides a realistic, evidence-backed audit of all platform capabi
 | Module / Feature | Status | Evidence / Implementation Notes |
 |---|---|---|
 | **Root Decoupling** | **Fully Implemented** | `frontend/` and `backend/` operating as separate root-level folders with independent package manifests and build targets. |
-| **Corporate Auth & Domain Gate** | **Fully Implemented** | `@mhtechin.com` validation enforced in `auth.service.ts` and `RegisterPage.jsx`. |
+| **Corporate Auth & Domain Gate** | **Fully Implemented** | `@postkaro.com` validation enforced in `auth.service.ts` and `RegisterPage.jsx`. |
 | **Two-Step OTP Verification** | **Fully Implemented** | 6-digit OTP generated, hashed in PostgreSQL, and verified via `verifyLoginOtp`. |
 | **Token Rotation & Refresh Cookie**| **Fully Implemented** | 15m access token in `localStorage`, 7d refresh token in `HttpOnly` cookie with replay revocation. |
 | **User & Role Administration** | **Fully Implemented** | `users.service.ts` and `EmployeeManagementPage.jsx` support promotion, demotion, and status toggles. |

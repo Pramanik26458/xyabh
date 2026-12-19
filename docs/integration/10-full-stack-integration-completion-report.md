@@ -1,6 +1,6 @@
 # 10 — Full-Stack Integration Completion Report
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 **Status:** Complete, Verified & Production-Minded  
 
@@ -17,7 +17,7 @@ The platform operates as a cohesive, production-minded enterprise application ad
 ## 2. Completed Integration Checklist
 
 - [x] **Centralized API Client:** Unified Axios client in `src/services/apiClient.js` with base URL configuration, 30s timeouts, centralized error normalization (`error.userMessage`), concurrent token refresh queue, and session expiration broadcast.
-- [x] **Authentication & RBAC:** Seeded Root Admin (`admin@mhtechin.com`) and Default Employee (`alex@mhtechin.com`) in PostgreSQL. JWT access and refresh rotation fully connected. Frontend route guards (`ProtectedRoute`, `AdminRoute`) enforcing role boundaries.
+- [x] **Authentication & RBAC:** Seeded Root Admin (`admin@postkaro.com`) and Default Employee (`alex@postkaro.com`) in PostgreSQL. JWT access and refresh rotation fully connected. Frontend route guards (`ProtectedRoute`, `AdminRoute`) enforcing role boundaries.
 - [x] **Live Metric Dashboard:** Replaced mock KPI widgets with live SQL aggregations from PostgreSQL via `contentStore.items`.
 - [x] **Content Studio & Media:** Connected to PostgreSQL `content_items` and `platform_contents`. File uploads stream directly to Cloudinary via backend endpoint `/api/v1/media/upload`.
 - [x] **AI Content Generation:** Connected to Groq LLM (`llama-3.3-70b-versatile`) and Tavily search API. Zero deterministic fake fallbacks. Strict Zod output schema enforcement.

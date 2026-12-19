@@ -1,6 +1,6 @@
 # My Content Repository & Lifecycle Manager
 
-The My Content interface (`frontend/src/pages/MyContentPage.jsx`) serves as the personal content repository and editorial tracker for creators and employees within the MHTECHIN platform.
+The My Content interface (`frontend/src/pages/MyContentPage.jsx`) serves as the personal content repository and editorial tracker for creators and employees within the PostKaro platform.
 
 ---
 

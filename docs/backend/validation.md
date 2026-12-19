@@ -45,7 +45,7 @@ export const validateRequest = (schema: AnyZodObject | ZodEffects<AnyZodObject>)
 
 ### 2.1 Auth Module (`auth.schema.ts`)
 - **`registerSchema`**:
-  - `email`: Must be a valid email ending with `@mhtechin.com`.
+  - `email`: Must be a valid email ending with `@postkaro.com`.
   - `password`: Minimum 8 characters, at least 1 uppercase, 1 lowercase, 1 number, 1 special character.
   - `name`: String, minimum 2 characters.
 - **`loginSchema`**:

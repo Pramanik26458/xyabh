@@ -30,7 +30,7 @@ describe('Buffer Integration & Connection Verification Tests', () => {
       data: {
         id: 'usr-employee-test',
         name: 'Alex Vance',
-        email: 'alex@mhtechin.com',
+        email: 'alex@postkaro.com',
         role: Role.EMPLOYEE,
         jobTitle: 'Content Specialist',
         isActive: true,
@@ -48,7 +48,7 @@ describe('Buffer Integration & Connection Verification Tests', () => {
       data: {
         id: 'usr-admin-test',
         name: 'Sarah Connor',
-        email: 'sarah.admin@mhtechin.com',
+        email: 'sarah.admin@postkaro.com',
         role: Role.ADMIN,
         jobTitle: 'Platform Director',
         isActive: true,
@@ -207,12 +207,12 @@ describe('Buffer Integration & Connection Verification Tests', () => {
       // Mock Account query response
       jest.spyOn(client, 'getAccount').mockResolvedValueOnce({
         id: 'acc-123456',
-        email: 'company.social@mhtechin.com',
+        email: 'company.social@postkaro.com',
         organizations: [
           {
-            id: 'org-mhtechin-1',
-            name: 'MHTECHIN Media Organization',
-            ownerEmail: 'company.social@mhtechin.com',
+            id: 'org-postkaro-1',
+            name: 'PostKaro Media Organization',
+            ownerEmail: 'company.social@postkaro.com',
           },
         ],
       });
@@ -221,30 +221,30 @@ describe('Buffer Integration & Connection Verification Tests', () => {
       jest.spyOn(client, 'getChannels').mockResolvedValueOnce([
         {
           id: 'chan-fb-1',
-          name: 'MHTECHIN Official',
-          displayName: 'MHTECHIN Official Facebook',
+          name: 'PostKaro Official',
+          displayName: 'PostKaro Official Facebook',
           service: 'facebook',
           avatar: 'https://cdn.buffer.com/fb_avatar.png',
           isDisconnected: false,
         },
         {
           id: 'chan-ig-1',
-          name: '_mhtechin_',
-          displayName: 'MHTECHIN Instagram',
+          name: '_postkaro_',
+          displayName: 'PostKaro Instagram',
           service: 'instagram',
           avatar: 'https://cdn.buffer.com/ig_avatar.png',
           isDisconnected: false,
         },
       ]);
 
-      const result = await client.verifyConnection('org-mhtechin-1');
+      const result = await client.verifyConnection('org-postkaro-1');
 
       expect(result.connected).toBe(true);
       expect(result.authenticated).toBe(true);
       expect(result.account.id).toBe('acc-123456');
-      expect(result.account.email).toBe('company.social@mhtechin.com');
-      expect(result.organization.id).toBe('org-mhtechin-1');
-      expect(result.organization.name).toBe('MHTECHIN Media Organization');
+      expect(result.account.email).toBe('company.social@postkaro.com');
+      expect(result.organization.id).toBe('org-postkaro-1');
+      expect(result.organization.name).toBe('PostKaro Media Organization');
 
       // Check mapped channels
       expect(result.channels.length).toBe(2);
@@ -273,7 +273,7 @@ describe('Buffer Integration & Connection Verification Tests', () => {
 
       jest.spyOn(client, 'getAccount').mockResolvedValueOnce({
         id: 'acc-empty',
-        email: 'empty@mhtechin.com',
+        email: 'empty@postkaro.com',
         organizations: [{ id: 'org-empty', name: 'Empty Workspace' }],
       });
 
@@ -382,12 +382,12 @@ describe('Buffer Integration & Connection Verification Tests', () => {
         authenticated: true,
         account: {
           id: 'acc-admin-mock',
-          email: 'admin@mhtechin.com',
+          email: 'admin@postkaro.com',
         },
         organization: {
           id: 'org-admin-mock',
-          name: 'MHTECHIN Production',
-          ownerEmail: 'admin@mhtechin.com',
+          name: 'PostKaro Production',
+          ownerEmail: 'admin@postkaro.com',
         },
         channels: [
           {
@@ -424,7 +424,7 @@ describe('Buffer Integration & Connection Verification Tests', () => {
       expect(res.body.success).toBe(true);
       expect(res.body.data.connected).toBe(true);
       expect(res.body.data.account.id).toBe('acc-admin-mock');
-      expect(res.body.data.organization.name).toBe('MHTECHIN Production');
+      expect(res.body.data.organization.name).toBe('PostKaro Production');
       expect(res.body.data.channels.length).toBe(2);
       expect(res.body.data.platformCoverage.connectedPlatforms).toContain('FACEBOOK');
       expect(res.body.data.platformCoverage.connectedPlatforms).toContain('INSTAGRAM');
@@ -433,7 +433,7 @@ describe('Buffer Integration & Connection Verification Tests', () => {
       jest.spyOn(bufferClient, 'verifyConnection').mockResolvedValueOnce({
         connected: true,
         authenticated: true,
-        account: { id: 'acc-alias', email: 'alias@mhtechin.com' },
+        account: { id: 'acc-alias', email: 'alias@postkaro.com' },
         organization: { id: 'org-alias', name: 'Alias Org' },
         channels: [],
         platformCoverage: {

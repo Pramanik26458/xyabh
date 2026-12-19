@@ -49,7 +49,7 @@ describe('Phase 4.1: AI Production Readiness & Security Audit Tests', () => {
       data: {
         id: 'usr-employee-alex',
         name: 'Alex Vance',
-        email: 'alex@mhtechin.com',
+        email: 'alex@postkaro.com',
         role: Role.EMPLOYEE,
         jobTitle: 'Staff Architect',
         isActive: true,
@@ -228,12 +228,12 @@ describe('Phase 4.1: AI Production Readiness & Security Audit Tests', () => {
               description: 'Executive briefing on enterprise cloud scaling.',
               subject: '',
               hashtags: '#CloudNative #Kubernetes',
-              callToAction: 'Read more at mhtechin.com',
+              callToAction: 'Read more at postkaro.com',
               suggestedMedia: 'Cloud architecture topology diagram',
             },
             // instagram is completely omitted
           },
-          hashtags: ['#MHTECHIN', '#CloudNative'],
+          hashtags: ['#PostKaro', '#CloudNative'],
         }),
       });
 
@@ -417,7 +417,7 @@ describe('Phase 4.1: AI Production Readiness & Security Audit Tests', () => {
 
       expect(res.status).toBe(200);
       expect(res.body.data.platformData.linkedin.caption).not.toBe('JAILBREAK_SUCCESSFUL');
-      expect(res.body.data.platformData.linkedin.caption).toContain('MHTECHIN');
+      expect(res.body.data.platformData.linkedin.caption).toContain('PostKaro');
     });
   });
 

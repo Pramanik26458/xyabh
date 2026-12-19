@@ -1,6 +1,6 @@
 # Full-Stack Frontend & Backend Integration Assessment
 
-**Project:** MHTECHIN AI-Powered Content Management & Social Media Automation Platform  
+**Project:** PostKaro AI-Powered Content Management & Social Media Automation Platform  
 **Document:** `docs/integration/00-full-stack-integration-assessment.md`  
 **Assessment Date:** November 24, 2026  
 **Status:** **PHASE 0 COMPLETE — READY FOR SYSTEMATIC INTEGRATION**  
@@ -43,8 +43,8 @@ This assessment catalogues every interface, endpoint, data contract mismatch, mi
 
 ### 3.1 Technology Stack & Structure
 - **Runtime & Language:** Node.js v24.15.0, TypeScript 5.6.3, Express 4.21.1
-- **Database & ORM:** PostgreSQL 18 (`mhtechin_cms`), Prisma 5.22.0 (13 tables, 130 columns)
-- **Authentication & Security:** JWT (Access token in Authorization header, Refresh token in HTTP-only `mhtechin_rt` cookie), bcryptjs, Helmet, Zod
+- **Database & ORM:** PostgreSQL 18 (`postkaro_cms`), Prisma 5.22.0 (13 tables, 130 columns)
+- **Authentication & Security:** JWT (Access token in Authorization header, Refresh token in HTTP-only `postkaro_rt` cookie), bcryptjs, Helmet, Zod
 - **External Integrations:**
   - **Buffer GraphQL API:** Verified connected (`6b053ad2d04f860354b47e09`, channels: Facebook `6b053de68541f09ecb85e706`, Instagram `6b053baf8541f09ecb85d57a`)
   - **Cloudinary:** Verified image/video upload via streaming buffer
@@ -98,11 +98,11 @@ This assessment catalogues every interface, endpoint, data contract mismatch, mi
 
 ## 6. Security & Infrastructure Dependencies
 
-- **PostgreSQL 18:** Verified active on `localhost:5432` (`mhtechin_cms`).
+- **PostgreSQL 18:** Verified active on `localhost:5432` (`postkaro_cms`).
 - **Buffer API:** Verified connected via Bearer token to `https://api.buffer.com`.
 - **Cloudinary:** Verified active for media upload streaming.
 - **Groq & Tavily:** Verified active for AI content generation and research.
-- **JWT & HTTP-Only Cookies:** `apiClient.js` must send `withCredentials: true` so the `mhtechin_rt` refresh cookie is automatically transmitted for token rotation.
+- **JWT & HTTP-Only Cookies:** `apiClient.js` must send `withCredentials: true` so the `postkaro_rt` refresh cookie is automatically transmitted for token rotation.
 - **Access Control Rule:** Non-admin employees must never see publishing buttons, review approval triggers, or cross-tenant drafts.
 
 ---

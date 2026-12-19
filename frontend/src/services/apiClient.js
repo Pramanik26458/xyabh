@@ -17,7 +17,7 @@ export const apiClient = axios.create({
 // Request interceptor: attach bearer token from localStorage
 apiClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('mhtechin_access_token');
+    const token = localStorage.getItem('postkaro_access_token');
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -84,7 +84,7 @@ apiClient.interceptors.response.use(
 
         const newAccessToken = refreshResponse.data?.data?.accessToken;
         if (newAccessToken) {
-          localStorage.setItem('mhtechin_access_token', newAccessToken);
+          localStorage.setItem('postkaro_access_token', newAccessToken);
           apiClient.defaults.headers.common.Authorization = `Bearer ${newAccessToken}`;
           originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
           processQueue(null, newAccessToken);
@@ -92,9 +92,9 @@ apiClient.interceptors.response.use(
         }
       } catch (refreshError) {
         processQueue(refreshError, null);
-        localStorage.removeItem('mhtechin_access_token');
+        localStorage.removeItem('postkaro_access_token');
         // Notify application of session expiration
-        window.dispatchEvent(new CustomEvent('mhtechin:session_expired'));
+        window.dispatchEvent(new CustomEvent('postkaro:session_expired'));
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

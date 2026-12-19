@@ -26,7 +26,7 @@ cd backend
 npm install -g pm2
 
 # Start clustered application
-pm2 start dist/src/server.js --name "mhtechin-backend" -i max --env production
+pm2 start dist/src/server.js --name "postkaro-backend" -i max --env production
 
 # Save process list
 pm2 save

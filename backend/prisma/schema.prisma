@@ -1,4 +1,4 @@
-// Prisma Schema for MHTECHIN AI Content Management & Social Media Automation Platform
+// Prisma Schema for PostKaro AI Content Management & Social Media Automation Platform
 // Database: PostgreSQL
 
 generator client {

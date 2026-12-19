@@ -20,7 +20,7 @@ The platform utilizes **LangChain Core** (`@langchain/core`) and **LangChain Gro
 ## 2. Key Capabilities Implemented
 
 1. **System & Human Message Abstractions**:
-   - `SystemMessage`: Enforces persona ("MHTECHIN Content Specialist"), output format restrictions (strict JSON), and platform guidelines.
+   - `SystemMessage`: Enforces persona ("PostKaro Content Specialist"), output format restrictions (strict JSON), and platform guidelines.
    - `HumanMessage`: Injects sanitized user topic and tone preferences.
    - `AIMessage`: Represents conversational turns in multi-turn chat sessions.
 2. **Schema-Enforced JSON Output**:

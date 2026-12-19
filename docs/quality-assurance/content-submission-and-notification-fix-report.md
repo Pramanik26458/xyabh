@@ -1,6 +1,6 @@
 # Critical Full-Stack Bug Fix Report: Content Submission, PostgreSQL Persistence, Admin Review & Notifications
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 **Status:** All Issues Fixed & Live Verified  
 
@@ -26,7 +26,7 @@ A critical full-stack defect investigation and repair was executed across the au
 ### Issue 2: Repeated 401 Unauthorized from `POST /api/v1/auth/refresh`
 - **Reported Symptom:** The browser console showed repeated `401 Unauthorized` responses from `POST /api/v1/auth/refresh`.
 - **Root Cause:**
-  1. In `authStore.js`, `initializeAuth()` unconditionally attempted a silent refresh call `/auth/refresh` when there was no valid access token. In fresh or unauthenticated sessions without a `mhtechin_rt` cookie, the backend correctly returned 401, printing repeated warnings in the console.
+  1. In `authStore.js`, `initializeAuth()` unconditionally attempted a silent refresh call `/auth/refresh` when there was no valid access token. In fresh or unauthenticated sessions without a `postkaro_rt` cookie, the backend correctly returned 401, printing repeated warnings in the console.
   2. When an access token in localStorage was invalid or expired, `authApi.getCurrentUser()` failed with 401, but the store threw directly to the outer catch rather than gracefully calling `refreshToken()` to rotate the session.
 - **Fix Applied:**
   1. Updated `authStore.js` `initializeAuth()` to attempt `authApi.getCurrentUser()` first, and only trigger `refreshToken()` if the user had an active session that required rotation.
@@ -56,7 +56,7 @@ An automated end-to-end test script was executed against the live application on
 
 ```
 === TEST 1: EMPLOYEE LOGIN & PROFILE ===
-Employee login OK. Cookie received: true (mhtechin_rt set)
+Employee login OK. Cookie received: true (postkaro_rt set)
 
 === TEST 2: CREATE DRAFT IN POSTGRESQL ===
 Draft created! ID: 1da88333-31eb-4abd-99b3-f503a116c5e2 | Status: draft | Version: 1

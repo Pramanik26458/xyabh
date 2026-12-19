@@ -186,7 +186,7 @@ export class LinkedInClient {
           status: 'READY',
           description: { text: input.text.slice(0, 100) },
           media: assetUrn,
-          title: { text: 'MHTECHIN Update' },
+          title: { text: 'PostKaro Update' },
         });
       }
     }

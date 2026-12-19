@@ -1,6 +1,6 @@
 # 02 — API Integration Contracts
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Base URL:** `/api/v1`  
 **Standard Response Shape:**
 ```json

@@ -26,7 +26,7 @@ const loginRes = await request(app)
 
 const cookies = loginRes.headers['set-cookie'];
 expect(cookies).toBeDefined();
-expect(cookies[0]).toContain('mhtechin_refresh_token');
+expect(cookies[0]).toContain('postkaro_refresh_token');
 expect(cookies[0]).toContain('HttpOnly');
 ```
 

@@ -1,4 +1,4 @@
-# MHTECHIN Social Media Automation & Content Management Platform
+# PostKaro Social Media Automation & Content Management Platform
 ## Phase 0: Master Architecture & Real Publishing Integration Plan
 
 ---
@@ -211,9 +211,9 @@ export interface SocialPlatformProvider {
    - Flow: Resumable video upload with Title, Description, Tags, Category, and Public/Unlisted privacy setting.
 5. **Email Newsletter**:
    - Standard transactional/campaign adapter (e.g. SendGrid / Resend / AWS SES).
-   - Generates responsive HTML email template with MHTECHIN branding.
+   - Generates responsive HTML email template with PostKaro branding.
 6. **Website Newsletter / Blog**:
-   - Webhook or REST API adapter communicating with MHTECHIN's CMS / Web platform.
+   - Webhook or REST API adapter communicating with PostKaro's CMS / Web platform.
 
 ---
 

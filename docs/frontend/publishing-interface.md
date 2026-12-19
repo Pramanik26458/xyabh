@@ -17,7 +17,7 @@ The Publishing Interface (`frontend/src/components/common/PublishModal.jsx`) ena
 ### 2.1 Channel Discovery & Verification
 When the Publish Modal opens:
 - Calls `GET /api/v1/buffer/verify` to confirm active Buffer connectivity.
-- Lists all connected channels (e.g., MHTECHIN Instagram Business Account, Facebook Page).
+- Lists all connected channels (e.g., PostKaro Instagram Business Account, Facebook Page).
 - Displays channel avatar, platform badge, and connection health status.
 
 ### 2.2 Mode Selection

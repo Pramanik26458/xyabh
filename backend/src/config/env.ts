@@ -13,10 +13,10 @@ const envSchema = z.object({
   API_PREFIX: z.string().default('/api/v1'),
   FRONTEND_URL: z.string().default('http://localhost:3000'),
 
-  DATABASE_URL: z.string().default('postgresql://postgres:postgres@localhost:5432/mhtechin_cms?schema=public'),
+  DATABASE_URL: z.string().default('postgresql://postgres:postgres@localhost:5432/postkaro_cms?schema=public'),
 
-  JWT_ACCESS_SECRET: z.string().min(16).default('mhtechin_enterprise_jwt_access_secret_key_minimum_32_characters_long_12345'),
-  JWT_REFRESH_SECRET: z.string().min(16).default('mhtechin_enterprise_jwt_refresh_secret_key_minimum_32_characters_long_67890'),
+  JWT_ACCESS_SECRET: z.string().min(16).default('postkaro_enterprise_jwt_access_secret_key_minimum_32_characters_long_12345'),
+  JWT_REFRESH_SECRET: z.string().min(16).default('postkaro_enterprise_jwt_refresh_secret_key_minimum_32_characters_long_67890'),
   JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
 

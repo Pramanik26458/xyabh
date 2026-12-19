@@ -1,6 +1,6 @@
-# MHTECHIN Social Media Management Dashboard (Frontend)
+# PostKaro Social Media Management Dashboard (Frontend)
 
-The frontend client for the **MHTECHIN AI Social Media Content Management & Automation Platform** is a Single-Page Application (SPA) built with React 18, Vite, Tailwind CSS, Lucide icons, and Zustand.
+The frontend client for the **PostKaro AI Social Media Content Management & Automation Platform** is a Single-Page Application (SPA) built with React 18, Vite, Tailwind CSS, Lucide icons, and Zustand.
 
 ---
 
@@ -28,7 +28,7 @@ frontend/
 │   ├── layouts/            # Main application shell (MainLayout.jsx)
 │   ├── pages/              # Route view pages
 │   │   ├── LoginPage.jsx               # Corporate login & OTP entry
-│   │   ├── RegisterPage.jsx            # Company registration (@mhtechin.com)
+│   │   ├── RegisterPage.jsx            # Company registration (@postkaro.com)
 │   │   ├── VerifyEmailPage.jsx         # Standalone OTP verification
 │   │   ├── DashboardPage.jsx           # Activity feed, overview metrics, quick actions
 │   │   ├── ContentStudioPage.jsx       # Multi-platform post creator with AI assistant

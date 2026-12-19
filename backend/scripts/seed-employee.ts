@@ -3,9 +3,9 @@ import { hashPassword } from '../src/utils/password';
 import { Role, ActivityAction } from '@prisma/client';
 
 async function seedEmployee() {
-  const email = 'alex@mhtechin.com';
+  const email = 'alex@postkaro.com';
   const name = 'Alex Vance';
-  const password = 'MHTECHIN_Employee_2026!Secure';
+  const password = 'PostKaro_Employee_2026!Secure';
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {

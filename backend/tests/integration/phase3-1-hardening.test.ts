@@ -29,7 +29,7 @@ describe('Phase 3.1: Approval Workflow Security & Data Integrity Hardening Tests
       data: {
         id: 'usr-employee-alex',
         name: 'Alex Vance',
-        email: 'alex@mhtechin.com',
+        email: 'alex@postkaro.com',
         role: Role.EMPLOYEE,
         jobTitle: 'Staff Architect',
         isActive: true,
@@ -46,7 +46,7 @@ describe('Phase 3.1: Approval Workflow Security & Data Integrity Hardening Tests
       data: {
         id: 'usr-admin-marcus',
         name: 'Marcus Brody',
-        email: 'marcus.admin@mhtechin.com',
+        email: 'marcus.admin@postkaro.com',
         role: Role.ADMIN,
         jobTitle: 'VP of Engineering',
         isActive: true,
@@ -63,7 +63,7 @@ describe('Phase 3.1: Approval Workflow Security & Data Integrity Hardening Tests
       data: {
         id: 'usr-admin-elena',
         name: 'Elena Rostova',
-        email: 'elena.admin@mhtechin.com',
+        email: 'elena.admin@postkaro.com',
         role: Role.ADMIN,
         jobTitle: 'Chief Technology Officer',
         isActive: true,
@@ -147,7 +147,7 @@ describe('Phase 3.1: Approval Workflow Security & Data Integrity Hardening Tests
           platform: PlatformType.LINKEDIN,
           caption: 'Deep dive into OpenTelemetry spans and context propagation.',
           description: 'Technical post on tracing.',
-          hashtags: '#OpenTelemetry #DevOps #MHTECHIN',
+          hashtags: '#OpenTelemetry #DevOps #PostKaro',
         },
       });
 
@@ -156,8 +156,8 @@ describe('Phase 3.1: Approval Workflow Security & Data Integrity Hardening Tests
           id: 'asset-trace-diagram',
           originalFilename: 'trace-flow.png',
           mediaType: 'IMAGE',
-          url: 'http://res.cloudinary.com/mhtechin/image/upload/v1/trace.png',
-          secureUrl: 'https://res.cloudinary.com/mhtechin/image/upload/v1/trace.png',
+          url: 'http://res.cloudinary.com/postkaro/image/upload/v1/trace.png',
+          secureUrl: 'https://res.cloudinary.com/postkaro/image/upload/v1/trace.png',
           cloudinaryPublicId: 'trace-flow-123',
           bytes: 1048576,
           sizeFormatted: '1.0 MB',

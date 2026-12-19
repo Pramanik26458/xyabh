@@ -25,8 +25,8 @@ When serving the SPA via Nginx, all routes must be rewritten to `index.html` to 
 ```nginx
 server {
     listen 80;
-    server_name dashboard.mhtechin.com;
-    root /var/www/mhtechin-frontend/dist;
+    server_name dashboard.postkaro.com;
+    root /var/www/postkaro-frontend/dist;
     index index.html;
 
     # Gzip Compression

@@ -1,13 +1,13 @@
-# MHTECHIN — Company Registration, Email OTP Verification & Role-Based Authentication Full-Stack Verification Report
+# PostKaro — Company Registration, Email OTP Verification & Role-Based Authentication Full-Stack Verification Report
 
 ## 1. Executive Summary
 
-A complete, production-grade registration and authentication workflow was engineered and verified for the **MHTECHIN** enterprise platform. 
+A complete, production-grade registration and authentication workflow was engineered and verified for the **PostKaro** enterprise platform. 
 
-Registration is strictly gated to `@mhtechin.com` company employees. Public domains (`gmail.com`, `yahoo.com`, `outlook.com`) are rejected both on the frontend (instant domain validation and submit block) and on the backend (Zod schema and service verification returning `422 Unprocessable Entity`). Public registration strictly and immutably assigns the `EMPLOYEE` role.
+Registration is strictly gated to `@postkaro.com` company employees. Public domains (`gmail.com`, `yahoo.com`, `outlook.com`) are rejected both on the frontend (instant domain validation and submit block) and on the backend (Zod schema and service verification returning `422 Unprocessable Entity`). Public registration strictly and immutably assigns the `EMPLOYEE` role.
 
 ### Verified End-to-End Workflow
-1. **Registration**: Full name, `@mhtechin.com` email, strong password. Generates a cryptographically secure 6-digit OTP, stores a single-use SHA-256 hash in PostgreSQL with a 10-minute expiry, and dispatches it via email service.
+1. **Registration**: Full name, `@postkaro.com` email, strong password. Generates a cryptographically secure 6-digit OTP, stores a single-use SHA-256 hash in PostgreSQL with a 10-minute expiry, and dispatches it via email service.
 2. **OTP Verification**: Verifies single-use OTP with rate-limited attempts (max 5) and 60-second resend cooldown. Sets `emailVerifiedAt = NOW()` and activates the account (`isActive = true`).
 3. **Authentication Guard**: Unverified users are rejected at login with HTTP `403 EMAIL_NOT_VERIFIED`. Inactive/suspended accounts are rejected with HTTP `403 ACCOUNT_DEACTIVATED`.
 4. **Admin Role Management**: Admin directory at `/admin/employees` allows promoting employees to `ADMIN` and demoting to `EMPLOYEE` with strict safeguards preventing demotion or deactivation of the last remaining active Administrator.
@@ -38,7 +38,7 @@ Registration is strictly gated to `@mhtechin.com` company employees. Public doma
 
 | Method | Endpoint | Access | Purpose | Status |
 |---|---|---|---|---|
-| `POST` | `/api/v1/auth/register` | Public | Register company employee (`@mhtechin.com` only; role `EMPLOYEE`) | Verified (201 / 422) |
+| `POST` | `/api/v1/auth/register` | Public | Register company employee (`@postkaro.com` only; role `EMPLOYEE`) | Verified (201 / 422) |
 | `POST` | `/api/v1/auth/verify-email` | Public | Verify 6-digit OTP and activate account | Verified (200 / 400 / 422) |
 | `POST` | `/api/v1/auth/resend-verification` | Public | Resend OTP with 60s cooldown enforcement | Verified (200 / 429) |
 | `POST` | `/api/v1/auth/login` | Public | Authenticate with email/password; enforces verified & active status | Verified (200 / 403) |
@@ -52,16 +52,16 @@ Registration is strictly gated to `@mhtechin.com` company employees. Public doma
 ## 4. Automated Integration Test Suite Results
 
 Test suite: `backend/tests/integration/company-auth-otp.test.ts`  
-Execution environment: Real PostgreSQL Database (`mhtechin_cms`), live Supertest HTTP integration.
+Execution environment: Real PostgreSQL Database (`postkaro_cms`), live Supertest HTTP integration.
 
 ```
 PASS tests/integration/company-auth-otp.test.ts (11.15 s)
-  MHTECHIN Company Registration, Email OTP Verification & Role Management Integration Tests
+  PostKaro Company Registration, Email OTP Verification & Role Management Integration Tests
     1. Company Domain Registration Restrictions
       √ should reject registration with personal Gmail domain with 422 (147 ms)
       √ should reject registration with Yahoo or Outlook domain with 422 (36 ms)
       √ should reject registration when password and confirmPassword do not match with 422 (18 ms)
-      √ should successfully register a valid @mhtechin.com email and always assign EMPLOYEE role (386 ms)
+      √ should successfully register a valid @postkaro.com email and always assign EMPLOYEE role (386 ms)
     2. OTP Verification & Account Activation
       √ should reject incorrect OTP with 400 (37 ms)
       √ should reject verification when OTP is not 6 digits with 422 (18 ms)
@@ -91,7 +91,7 @@ Snapshots:   0 total
 ## 5. Frontend & UI Deliverables
 
 1. **`src/pages/RegisterPage.jsx`**:
-   - Company email validation with visual `@mhtechin.com` badge and real-time rejection warning for public email domains.
+   - Company email validation with visual `@postkaro.com` badge and real-time rejection warning for public email domains.
    - Password strength validation and password confirmation match check.
    - Direct redirection to `/verify-email?email=...` on success.
 2. **`src/pages/VerifyEmailPage.jsx`**:

@@ -37,7 +37,7 @@ This document provides a field-by-field reference for every model and enum defin
 |---|---|---|---|
 | `id` | String | `@id @default(uuid())` | Primary key UUID |
 | `name` | String | | Full name of employee |
-| `email` | String | `@unique` | Corporate email (`@mhtechin.com`) |
+| `email` | String | `@unique` | Corporate email (`@postkaro.com`) |
 | `passwordHash` | String | | Bcrypt password hash |
 | `role` | Role | `@default(EMPLOYEE)` | System authorization role |
 | `jobTitle` | String | `@default("...")` | Corporate job designation |

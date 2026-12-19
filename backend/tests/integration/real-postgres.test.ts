@@ -37,11 +37,11 @@ describe('Real PostgreSQL Integration & Concurrency Verification', () => {
     await prisma.$queryRaw`SELECT 1 as live_check`;
 
     // 2. Seed isolated test users directly into PostgreSQL
-    const emp1PassHash = await hashPassword('MHTECHIN_Emp1Pass!#');
+    const emp1PassHash = await hashPassword('PostKaro_Emp1Pass!#');
     const emp1 = await prisma.user.create({
       data: {
         name: `Test Employee One (${runTag})`,
-        email: `emp1_${runTag}@mhtechin.test`,
+        email: `emp1_${runTag}@postkaro.test`,
         passwordHash: emp1PassHash,
         role: Role.EMPLOYEE,
         jobTitle: 'Senior Cloud Engineer',
@@ -51,11 +51,11 @@ describe('Real PostgreSQL Integration & Concurrency Verification', () => {
     createdUserIds.push(emp1.id);
     employeeUser1 = { id: emp1.id, name: emp1.name, email: emp1.email, role: emp1.role };
 
-    const emp2PassHash = await hashPassword('MHTECHIN_Emp2Pass!#');
+    const emp2PassHash = await hashPassword('PostKaro_Emp2Pass!#');
     const emp2 = await prisma.user.create({
       data: {
         name: `Test Employee Two (${runTag})`,
-        email: `emp2_${runTag}@mhtechin.test`,
+        email: `emp2_${runTag}@postkaro.test`,
         passwordHash: emp2PassHash,
         role: Role.EMPLOYEE,
         jobTitle: 'Content Specialist',
@@ -65,11 +65,11 @@ describe('Real PostgreSQL Integration & Concurrency Verification', () => {
     createdUserIds.push(emp2.id);
     employeeUser2 = { id: emp2.id, name: emp2.name, email: emp2.email, role: emp2.role };
 
-    const adminPassHash = await hashPassword('MHTECHIN_AdminPass!#');
+    const adminPassHash = await hashPassword('PostKaro_AdminPass!#');
     const admin = await prisma.user.create({
       data: {
         name: `Test Admin (${runTag})`,
-        email: `admin_${runTag}@mhtechin.test`,
+        email: `admin_${runTag}@postkaro.test`,
         passwordHash: adminPassHash,
         role: Role.ADMIN,
         jobTitle: 'Head of Engineering',
@@ -177,7 +177,7 @@ describe('Real PostgreSQL Integration & Concurrency Verification', () => {
       expect(user?.role).toBe(Role.EMPLOYEE);
 
       // Verify bcrypt comparison against PostgreSQL stored hash
-      const isValid = await comparePassword('MHTECHIN_Emp1Pass!#', user!.passwordHash);
+      const isValid = await comparePassword('PostKaro_Emp1Pass!#', user!.passwordHash);
       expect(isValid).toBe(true);
 
       const isInvalid = await comparePassword('WrongPassword123!', user!.passwordHash);
@@ -241,7 +241,7 @@ describe('Real PostgreSQL Integration & Concurrency Verification', () => {
                 {
                   platform: PlatformType.FACEBOOK,
                   caption: 'Check out our latest insights on modern cloud infrastructure.',
-                  hashtags: '#TechNews #MHTECHIN',
+                  hashtags: '#TechNews #PostKaro',
                   charLimit: 5000,
                 },
               ],

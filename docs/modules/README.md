@@ -1,6 +1,6 @@
 # Domain Modules Overview
 
-The MHTECHIN platform organizes its business logic into cohesive, decoupled domain modules.
+The PostKaro platform organizes its business logic into cohesive, decoupled domain modules.
 
 ---
 
@@ -8,7 +8,7 @@ The MHTECHIN platform organizes its business logic into cohesive, decoupled doma
 
 | Module | Business Purpose | Implementation Status |
 |---|---|---|
-| [Authentication](authentication/README.md) | Corporate email registration (`@mhtechin.com`), two-step OTP verification, JWT access & refresh token rotation, logout. | **Fully Implemented** |
+| [Authentication](authentication/README.md) | Corporate email registration (`@postkaro.com`), two-step OTP verification, JWT access & refresh token rotation, logout. | **Fully Implemented** |
 | [User & Role Management](user-management/README.md) | Employee directory, role promotion/demotion (`EMPLOYEE` vs `ADMIN`), last-admin protection, account activation. | **Fully Implemented** |
 | [Content Management](content-management/README.md) | Multi-platform draft creation, live character counter, draft updates, soft deletes, and revision history. | **Fully Implemented** |
 | [Approval Workflow](approval-workflow/README.md) | Submission for review, admin review queue, approval with concurrency locking, rejection feedback, and audit snapshots. | **Fully Implemented** |

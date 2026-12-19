@@ -56,7 +56,7 @@ export class MediaService {
     try {
       cloudinaryResult = await uploadBufferToCloudinary(file.buffer, {
         resource_type: isVideo ? 'video' : 'image',
-        folder: 'mhtechin_cms/content',
+        folder: 'postkaro_cms/content',
       });
     } catch (err: any) {
       if (err instanceof AppError) throw err;

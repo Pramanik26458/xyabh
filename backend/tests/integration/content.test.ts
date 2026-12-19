@@ -29,7 +29,7 @@ describe('Content Management Module Integration Tests', () => {
       data: {
         id: 'usr-employee-alex',
         name: 'Alex Vance',
-        email: 'alex@mhtechin.com',
+        email: 'alex@postkaro.com',
         role: Role.EMPLOYEE,
         jobTitle: 'Staff Architect',
         isActive: true,
@@ -46,7 +46,7 @@ describe('Content Management Module Integration Tests', () => {
       data: {
         id: 'usr-employee-priya',
         name: 'Priya Sharma',
-        email: 'priya@mhtechin.com',
+        email: 'priya@postkaro.com',
         role: Role.EMPLOYEE,
         jobTitle: 'Lead AI Engineer',
         isActive: true,
@@ -63,7 +63,7 @@ describe('Content Management Module Integration Tests', () => {
       data: {
         id: 'usr-admin-cto',
         name: 'Chief Technology Officer',
-        email: 'cto@mhtechin.com',
+        email: 'cto@postkaro.com',
         role: Role.ADMIN,
         jobTitle: 'CTO',
         isActive: true,
@@ -86,10 +86,10 @@ describe('Content Management Module Integration Tests', () => {
         platformData: {
           LINKEDIN: {
             caption: 'Scaling distributed enterprise workloads requires deep insight into container orchestration.',
-            hashtags: '#MHTECHIN #Kubernetes #DevOps',
+            hashtags: '#PostKaro #Kubernetes #DevOps',
           },
           INSTAGRAM: {
-            caption: 'Behind the scenes at MHTECHIN labs optimizing cluster latency!',
+            caption: 'Behind the scenes at PostKaro labs optimizing cluster latency!',
             hashtags: '#DevLife #Engineering',
           },
           YOUTUBE: {
@@ -113,7 +113,7 @@ describe('Content Management Module Integration Tests', () => {
 
       // Verify platform-specific copy is preserved independently
       expect(response.body.data.platformData.linkedin.caption).toContain('Scaling distributed enterprise workloads');
-      expect(response.body.data.platformData.instagram.caption).toContain('Behind the scenes at MHTECHIN labs');
+      expect(response.body.data.platformData.instagram.caption).toContain('Behind the scenes at PostKaro labs');
       expect(response.body.data.platformData.youtube.description).toContain('0:00 - Introduction');
 
       // Verify author is Alex

@@ -1,6 +1,6 @@
 # PostgreSQL Database & Prisma ORM Documentation
 
-This directory documents the database layer, relational design, Prisma schema, migration records, and operational management procedures for the MHTECHIN platform.
+This directory documents the database layer, relational design, Prisma schema, migration records, and operational management procedures for the PostKaro platform.
 
 ---
 

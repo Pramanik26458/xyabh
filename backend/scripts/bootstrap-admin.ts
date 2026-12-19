@@ -6,8 +6,8 @@
  *
  * Environment variables used:
  *   BOOTSTRAP_ADMIN_NAME (default: "System Admin")
- *   BOOTSTRAP_ADMIN_EMAIL (default: "admin@mhtechin.com")
- *   BOOTSTRAP_ADMIN_PASSWORD (default: "MHTECHIN_Admin_2026!Secure")
+ *   BOOTSTRAP_ADMIN_EMAIL (default: "admin@postkaro.com")
+ *   BOOTSTRAP_ADMIN_PASSWORD (default: "PostKaro_Admin_2026!Secure")
  */
 
 import { prisma } from '../src/config/database';
@@ -15,14 +15,14 @@ import { hashPassword } from '../src/utils/password';
 import { Role, ActivityAction } from '@prisma/client';
 
 async function bootstrapRootAdmin() {
-  console.log('--- MHTECHIN Admin Bootstrap CLI ---');
+  console.log('--- PostKaro Admin Bootstrap CLI ---');
 
   const name = process.env.BOOTSTRAP_ADMIN_NAME || 'System Admin';
-  const email = (process.env.BOOTSTRAP_ADMIN_EMAIL || 'admin@mhtechin.com').toLowerCase().trim();
-  const password = process.env.BOOTSTRAP_ADMIN_PASSWORD || 'MHTECHIN_Admin_2026!Secure';
+  const email = (process.env.BOOTSTRAP_ADMIN_EMAIL || 'admin@postkaro.com').toLowerCase().trim();
+  const password = process.env.BOOTSTRAP_ADMIN_PASSWORD || 'PostKaro_Admin_2026!Secure';
 
-  if (!email.endsWith('@mhtechin.com')) {
-    console.error('[x] Error: Root Administrator email must belong to company domain (@mhtechin.com).');
+  if (!email.endsWith('@postkaro.com')) {
+    console.error('[x] Error: Root Administrator email must belong to company domain (@postkaro.com).');
     process.exit(1);
   }
 

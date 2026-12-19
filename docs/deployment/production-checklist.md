@@ -1,6 +1,6 @@
 # Production Go-Live Checklist
 
-Complete this 25-point audit before launching the MHTECHIN platform to production.
+Complete this 25-point audit before launching the PostKaro platform to production.
 
 ---
 

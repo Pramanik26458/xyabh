@@ -1,6 +1,6 @@
 # Buffer Phase 0 — Connection Verification & Channel Discovery Report
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Integration:** Buffer GraphQL API (`https://api.buffer.com`)  
 **Status:** **CONNECTED & VERIFIED AGAINST LIVE BUFFER ACCOUNT**  
 **Verification Date:** November 24, 2026  
@@ -167,7 +167,7 @@ When an administrator calls `GET /api/v1/publishing/buffer/verify`, the endpoint
 
 ## 5. Automated Tests Executed
 
-A dedicated integration test suite was created at [backend/tests/integration/buffer.test.ts](file:///c:/Users/CODE/Desktop/MHTECHIN/Frontend/backend/tests/integration/buffer.test.ts).
+A dedicated integration test suite was created at [backend/tests/integration/buffer.test.ts](file:///c:/Users/CODE/Desktop/PostKaro/Frontend/backend/tests/integration/buffer.test.ts).
 
 ### 5.1 Test Breakdown (13 Tests, All Passing)
 1. **Service Mapping & Identification:**

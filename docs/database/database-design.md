@@ -1,6 +1,6 @@
 # Database Design Principles & Data Integrity
 
-The **MHTECHIN** database architecture is designed for transactional consistency, auditability, multi-platform content flexibility, and enterprise security.
+The **PostKaro** database architecture is designed for transactional consistency, auditability, multi-platform content flexibility, and enterprise security.
 
 ---
 

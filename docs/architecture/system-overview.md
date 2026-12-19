@@ -1,6 +1,6 @@
 # System Overview
 
-The **MHTECHIN AI Social Media Content Management & Automation Platform** is an enterprise-grade platform engineered to streamline the creation, refinement, review, and publishing of social media content across 6 major digital platforms: LinkedIn, Instagram, Facebook, YouTube, Email Newsletters, and Website Newsletters.
+The **PostKaro AI Social Media Content Management & Automation Platform** is an enterprise-grade platform engineered to streamline the creation, refinement, review, and publishing of social media content across 6 major digital platforms: LinkedIn, Instagram, Facebook, YouTube, Email Newsletters, and Website Newsletters.
 
 ---
 
@@ -43,7 +43,7 @@ graph TB
 
     subgraph DataLayer ["Data & Storage Layer"]
         Prisma["Prisma ORM 5.22"]
-        PG[("PostgreSQL 14+ (mhtechin_cms)")]
+        PG[("PostgreSQL 14+ (postkaro_cms)")]
         Prisma --> PG
     end
 

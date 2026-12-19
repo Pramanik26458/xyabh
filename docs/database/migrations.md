@@ -1,6 +1,6 @@
 # Database Migrations History & Management
 
-All database schema evolutions in the MHTECHIN platform are managed through immutable SQL migration scripts in `backend/prisma/migrations/`.
+All database schema evolutions in the PostKaro platform are managed through immutable SQL migration scripts in `backend/prisma/migrations/`.
 
 ---
 

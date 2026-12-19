@@ -4,7 +4,7 @@ export const authApi = {
   login: async (email, password) => {
     const response = await apiClient.post('/auth/login', { email, password });
     if (response.data?.data?.accessToken) {
-      localStorage.setItem('mhtechin_access_token', response.data.data.accessToken);
+      localStorage.setItem('postkaro_access_token', response.data.data.accessToken);
     }
     return response.data;
   },
@@ -12,7 +12,7 @@ export const authApi = {
   verifyLoginOtp: async ({ email, otp }) => {
     const response = await apiClient.post('/auth/verify-otp', { email, otp });
     if (response.data?.data?.accessToken) {
-      localStorage.setItem('mhtechin_access_token', response.data.data.accessToken);
+      localStorage.setItem('postkaro_access_token', response.data.data.accessToken);
     }
     return response.data;
   },
@@ -35,7 +35,7 @@ export const authApi = {
   verifyEmail: async ({ email, otp }) => {
     const response = await apiClient.post('/auth/verify-otp', { email, otp });
     if (response.data?.data?.accessToken) {
-      localStorage.setItem('mhtechin_access_token', response.data.data.accessToken);
+      localStorage.setItem('postkaro_access_token', response.data.data.accessToken);
     }
     return response.data;
   },
@@ -53,7 +53,7 @@ export const authApi = {
   refreshToken: async () => {
     const response = await apiClient.post('/auth/refresh');
     if (response.data?.data?.accessToken) {
-      localStorage.setItem('mhtechin_access_token', response.data.data.accessToken);
+      localStorage.setItem('postkaro_access_token', response.data.data.accessToken);
     }
     return response.data;
   },
@@ -62,7 +62,7 @@ export const authApi = {
     try {
       await apiClient.post('/auth/logout');
     } finally {
-      localStorage.removeItem('mhtechin_access_token');
+      localStorage.removeItem('postkaro_access_token');
     }
   },
 

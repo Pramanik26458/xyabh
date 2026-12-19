@@ -1,6 +1,6 @@
 # Full-Stack Frontend & Backend Project Separation Report
 
-**Project**: MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project**: PostKaro AI Social Media Content Management & Automation Platform  
 **Date**: November 25, 2026  
 **Status**: COMPLETE & VERIFIED  
 **Classification**: Quality Assurance & Infrastructure Restructuring Report  
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-The MHTECHIN AI Social Media Content Management & Automation Platform previously had its backend application, documentation, and root-level dependencies tightly nested or overlapping with the frontend directory structure.
+The PostKaro AI Social Media Content Management & Automation Platform previously had its backend application, documentation, and root-level dependencies tightly nested or overlapping with the frontend directory structure.
 
 This restructuring task has safely separated the project into two independent, root-level application directories:
 - `frontend/`: Standalone React 18 + Vite SPA client
@@ -62,7 +62,7 @@ Frontend/ (Workspace Root)
 ### 2.2 New Root-Level Target Directory Structure
 
 ```
-MHTECHIN/ (Project Root)
+PostKaro/ (Project Root)
 ├── frontend/                     # Independent React 18 + Vite SPA
 │   ├── dist/                     # Production compiled bundle
 │   ├── node_modules/             # Dedicated frontend dependencies
@@ -244,7 +244,7 @@ npm run build
 
 **Build Output**:
 ```
-> mhtechin-cms-backend@1.0.0 build
+> postkaro-cms-backend@1.0.0 build
 > tsc
 Exit code: 0
 ```

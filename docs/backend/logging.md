@@ -24,13 +24,13 @@ The `pino-http` middleware automatically decorates incoming requests:
   "level": 30,
   "time": 1732514400000,
   "pid": 1234,
-  "hostname": "mhtechin-prod-01",
+  "hostname": "postkaro-prod-01",
   "req": {
     "id": "req-1a2b3c",
     "method": "POST",
     "url": "/api/v1/content/101/submit",
     "headers": {
-      "host": "api.mhtechin.com",
+      "host": "api.postkaro.com",
       "user-agent": "Mozilla/5.0..."
     },
     "remoteAddress": "127.0.0.1"

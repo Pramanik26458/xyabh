@@ -1,19 +1,19 @@
 # 04 — Database & Persistence Verification
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 
 ---
 
 ## 1. PostgreSQL 18 Verification Evidence
 
-Every core business operation was tested against the live PostgreSQL database (`mhtechin_cms`):
+Every core business operation was tested against the live PostgreSQL database (`postkaro_cms`):
 
 ### 1. User & Authentication Persistence
 - **Table:** `users`
 - **Verified Operations:**
-  - `admin@mhtechin.com` (Role: `ADMIN`, ID: `f41d7b9e-7ae4-40c0-afa3-d84f378d331d`)
-  - `alex@mhtechin.com` (Role: `EMPLOYEE`, ID: `f943758c-9c5c-49e1-bec0-c2ca301bf3d9`)
+  - `admin@postkaro.com` (Role: `ADMIN`, ID: `f41d7b9e-7ae4-40c0-afa3-d84f378d331d`)
+  - `alex@postkaro.com` (Role: `EMPLOYEE`, ID: `f943758c-9c5c-49e1-bec0-c2ca301bf3d9`)
   - Password hashes verified via `bcryptjs`.
   - Refresh tokens stored in `refresh_tokens` table with SHA-256 hashes.
 

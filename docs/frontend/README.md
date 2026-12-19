@@ -1,6 +1,6 @@
 # Frontend Architecture & Subsystems Documentation
 
-This section provides comprehensive documentation for the **MHTECHIN Frontend Web Application**, built with React 18, Vite 5, Tailwind CSS, Lucide Icons, and Zustand.
+This section provides comprehensive documentation for the **PostKaro Frontend Web Application**, built with React 18, Vite 5, Tailwind CSS, Lucide Icons, and Zustand.
 
 ---
 

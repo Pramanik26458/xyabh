@@ -1,6 +1,6 @@
-# MHTECHIN Enterprise Content Management Backend
+# PostKaro Enterprise Content Management Backend
 
-The backend for the **MHTECHIN AI Social Media Content Management & Automation Platform** is a high-performance REST API built with Node.js, Express, TypeScript, and Prisma ORM on PostgreSQL.
+The backend for the **PostKaro AI Social Media Content Management & Automation Platform** is a high-performance REST API built with Node.js, Express, TypeScript, and Prisma ORM on PostgreSQL.
 
 ---
 
@@ -84,7 +84,7 @@ cp .env.example .env
 ```
 Ensure `DATABASE_URL` is configured for your local PostgreSQL database:
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/mhtechin_cms?schema=public"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/postkaro_cms?schema=public"
 ```
 
 ### Database Initialization

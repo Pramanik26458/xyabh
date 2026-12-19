@@ -4,9 +4,9 @@ import { create } from 'zustand';
 // and respecting system preference when no explicit choice has been saved.
 
 const THEME_STORAGE_KEY = 'postkaro-theme';
-const LEGACY_THEME_STORAGE_KEY = 'mhtechin-theme';
+const LEGACY_THEME_STORAGE_KEY = 'postkaro-theme';
 const SIDEBAR_STORAGE_KEY = 'postkaro-sidebar-collapsed';
-const LEGACY_SIDEBAR_STORAGE_KEY = 'mhtechin-sidebar-collapsed';
+const LEGACY_SIDEBAR_STORAGE_KEY = 'postkaro-sidebar-collapsed';
 
 const applyThemeClass = (theme) => {
   if (typeof document === 'undefined') return;

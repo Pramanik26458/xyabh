@@ -22,22 +22,22 @@ Tests credentials against the Buffer GraphQL API, returns current organization d
     "authenticated": true,
     "organization": {
       "id": "org-67890",
-      "name": "MHTECHIN Media",
-      "ownerEmail": "social@mhtechin.com"
+      "name": "PostKaro Media",
+      "ownerEmail": "social@postkaro.com"
     },
     "channels": [
       {
         "channelId": "chn-instagram-01",
-        "name": "MHTECHIN Engineering",
-        "displayName": "mhtechin_engineering",
+        "name": "PostKaro Engineering",
+        "displayName": "postkaro_engineering",
         "service": "instagram",
         "targetPlatform": "INSTAGRAM",
         "isConnected": true
       },
       {
         "channelId": "chn-facebook-02",
-        "name": "MHTECHIN Official Page",
-        "displayName": "MHTECHIN Technologies",
+        "name": "PostKaro Official Page",
+        "displayName": "PostKaro Technologies",
         "service": "facebook",
         "targetPlatform": "FACEBOOK",
         "isConnected": true

@@ -1,6 +1,6 @@
 # 07 — Frontend & Backend Configuration
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Date:** November 2026  
 
 ---
@@ -11,9 +11,9 @@
 |---|---|---|
 | `PORT` | HTTP Server Port | `5000` |
 | `NODE_ENV` | Runtime Environment | `development` |
-| `DATABASE_URL` | PostgreSQL 18 Connection String | `postgresql://postgres:postgres@localhost:5432/mhtechin_cms?schema=public` |
-| `JWT_ACCESS_SECRET` | Secret for HMAC SHA-256 Access Tokens | `mhtechin_jwt_access_secret_2026_production_grade_super_secure_key` |
-| `JWT_REFRESH_SECRET` | Secret for HMAC SHA-256 Refresh Tokens | `mhtechin_jwt_refresh_secret_2026_production_grade_super_secure_key` |
+| `DATABASE_URL` | PostgreSQL 18 Connection String | `postgresql://postgres:postgres@localhost:5432/postkaro_cms?schema=public` |
+| `JWT_ACCESS_SECRET` | Secret for HMAC SHA-256 Access Tokens | `postkaro_jwt_access_secret_2026_production_grade_super_secure_key` |
+| `JWT_REFRESH_SECRET` | Secret for HMAC SHA-256 Refresh Tokens | `postkaro_jwt_refresh_secret_2026_production_grade_super_secure_key` |
 | `JWT_ACCESS_EXPIRES_IN` | Access token lifespan | `15m` |
 | `JWT_REFRESH_EXPIRES_IN` | Refresh token lifespan | `7d` |
 | `GROQ_API_KEY` | Groq LLM Inference API Key | `gsk_...` |
@@ -33,7 +33,7 @@
 | Variable | Description | Example / Current Value |
 |---|---|---|
 | `VITE_API_URL` | Base URL for Backend REST API | `http://localhost:5000/api/v1` |
-| `VITE_APP_NAME` | Application Branding | `MHTECHIN CMS` |
+| `VITE_APP_NAME` | Application Branding | `PostKaro CMS` |
 
 ---
 

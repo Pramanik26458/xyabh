@@ -1,6 +1,6 @@
 # Notification "Read All" Full-Stack Implementation & Verification Report
 
-**Project:** MHTECHIN AI-Powered Social Media Management Platform  
+**Project:** PostKaro AI-Powered Social Media Management Platform  
 **Target Environment:** Production Full-Stack (React 18 + Zustand + Express + Prisma + PostgreSQL 18)  
 **Feature:** Notification "Read All" & Individual Mark-as-Read Persistence & User Isolation  
 **Date:** November 2026  
@@ -24,7 +24,7 @@ A dedicated Zustand notification store (`src/store/notificationStore.js`) has be
 ## 2. Root Cause Analysis
 
 1. **State Fragmentation & Race Conditions:**
-   Notifications in [src/components/common/Header.jsx](file:///c:/Users/CODE/Desktop/MHTECHIN/Frontend/src/components/common/Header.jsx) relied on local `useState` rather than a centralized reactive store. When `markAllAsRead()` completed, asynchronous polling would occasionally overwrite optimistic state updates before the database write transaction settled.
+   Notifications in [src/components/common/Header.jsx](file:///c:/Users/CODE/Desktop/PostKaro/Frontend/src/components/common/Header.jsx) relied on local `useState` rather than a centralized reactive store. When `markAllAsRead()` completed, asynchronous polling would occasionally overwrite optimistic state updates before the database write transaction settled.
 2. **Missing Request Guarding & Processing State:**
    The "Read All" button lacked loading state, disabled states, and duplicate submission locks (`isMarkingAll`). Repeated clicks resulted in race conditions against PostgreSQL.
 3. **HTTP Verb Permissiveness on Routes:**

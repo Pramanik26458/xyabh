@@ -10,7 +10,7 @@ export const useAuthStore = create((set, get) => ({
   // Initialize auth on page refresh
   initializeAuth: async () => {
     set({ isLoading: true, error: null });
-    const storedToken = localStorage.getItem('mhtechin_access_token');
+    const storedToken = localStorage.getItem('postkaro_access_token');
 
     try {
       if (storedToken) {
@@ -52,7 +52,7 @@ export const useAuthStore = create((set, get) => ({
       console.warn('Session restoration failed:', err.message);
     }
 
-    localStorage.removeItem('mhtechin_access_token');
+    localStorage.removeItem('postkaro_access_token');
     set({ user: null, isAuthenticated: false, isLoading: false });
   },
 
@@ -176,7 +176,7 @@ export const useAuthStore = create((set, get) => ({
     } catch (err) {
       console.warn('Error during logout:', err);
     } finally {
-      localStorage.removeItem('mhtechin_access_token');
+      localStorage.removeItem('postkaro_access_token');
       set({
         user: null,
         isAuthenticated: false,
@@ -191,7 +191,7 @@ export const useAuthStore = create((set, get) => ({
 
 // Listen for global session expiration events emitted by apiClient
 if (typeof window !== 'undefined') {
-  window.addEventListener('mhtechin:session_expired', () => {
+  window.addEventListener('postkaro:session_expired', () => {
     useAuthStore.setState({
       user: null,
       isAuthenticated: false,

@@ -29,7 +29,7 @@ describe('RBAC & WhatsApp-Style Admin Management Integration Tests', () => {
       data: {
         id: 'usr-admin-root',
         name: 'Chief Technology Officer',
-        email: 'cto@mhtechin.com',
+        email: 'cto@postkaro.com',
         passwordHash: adminHash,
         role: Role.ADMIN,
         jobTitle: 'CTO',
@@ -48,7 +48,7 @@ describe('RBAC & WhatsApp-Style Admin Management Integration Tests', () => {
       data: {
         id: 'usr-emp-alex',
         name: 'Alex Vance',
-        email: 'alex@mhtechin.com',
+        email: 'alex@postkaro.com',
         passwordHash: empHash,
         role: Role.EMPLOYEE,
         jobTitle: 'Staff Architect',
@@ -138,7 +138,7 @@ describe('RBAC & WhatsApp-Style Admin Management Integration Tests', () => {
         data: {
           id: 'usr-admin-2',
           name: 'Sarah Connor',
-          email: 'sarah@mhtechin.com',
+          email: 'sarah@postkaro.com',
           passwordHash: 'hash',
           role: Role.ADMIN,
           isActive: true,

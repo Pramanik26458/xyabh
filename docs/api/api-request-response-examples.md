@@ -11,7 +11,7 @@ This document specifies concrete JSON schemas, request payloads, success respons
 #### Request:
 ```json
 {
-  "email": "alex.vance@mhtechin.com",
+  "email": "alex.vance@postkaro.com",
   "password": "SecureEnterprisePassword123!"
 }
 ```
@@ -24,10 +24,10 @@ This document specifies concrete JSON schemas, request payloads, success respons
     "user": {
       "id": "usr_6741dfa92841",
       "name": "Alex Vance",
-      "email": "alex.vance@mhtechin.com",
+      "email": "alex.vance@postkaro.com",
       "role": "EMPLOYEE",
       "jobTitle": "Staff Solutions Architect",
-      "avatar": "https://res.cloudinary.com/mhtechin/image/upload/v1700000000/avatars/alex-vance.jpg"
+      "avatar": "https://res.cloudinary.com/postkaro/image/upload/v1700000000/avatars/alex-vance.jpg"
     },
     "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfNjc0MWRmYTkyODQxIiwicm9sZSI6IkVNUExPWUVFIiwiZXhwIjoxNzA0MDY3MjAwfQ.sample_signature"
   },
@@ -141,8 +141,8 @@ Content-Type: image/png
     "type": "image",
     "size": "1.4 MB",
     "bytes": 1468006,
-    "url": "https://res.cloudinary.com/mhtechin/image/upload/v1732389100/content/k8s-architecture-diagram.png",
-    "secureUrl": "https://res.cloudinary.com/mhtechin/image/upload/v1732389100/content/k8s-architecture-diagram.png",
+    "url": "https://res.cloudinary.com/postkaro/image/upload/v1732389100/content/k8s-architecture-diagram.png",
+    "secureUrl": "https://res.cloudinary.com/postkaro/image/upload/v1732389100/content/k8s-architecture-diagram.png",
     "cloudinaryPublicId": "content/k8s-architecture-diagram_xyz123",
     "format": "png",
     "width": 1920,
@@ -181,28 +181,28 @@ Content-Type: image/png
       "name": "k8s-architecture-diagram.png",
       "type": "image",
       "size": "1.4 MB",
-      "url": "https://res.cloudinary.com/mhtechin/image/upload/v1732389100/content/k8s-architecture-diagram.png",
+      "url": "https://res.cloudinary.com/postkaro/image/upload/v1732389100/content/k8s-architecture-diagram.png",
       "cloudinaryPublicId": "content/k8s-architecture-diagram_xyz123"
     }
   ],
   "platformData": {
     "linkedin": {
-      "caption": "Scaling distributed enterprise workloads requires deep insight into container orchestration and resilient service meshes. At MHTECHIN, our engineering team migrated high-throughput ingestion pipelines to Kubernetes, achieving 42% cost reduction and 99.99% service availability.",
-      "hashtags": "#MHTECHIN #Kubernetes #Microservices #CloudEngineering #DevOps",
+      "caption": "Scaling distributed enterprise workloads requires deep insight into container orchestration and resilient service meshes. At PostKaro, our engineering team migrated high-throughput ingestion pipelines to Kubernetes, achieving 42% cost reduction and 99.99% service availability.",
+      "hashtags": "#PostKaro #Kubernetes #Microservices #CloudEngineering #DevOps",
       "description": "",
       "subject": ""
     },
     "youtube": {
       "caption": "Building Resilient Kubernetes Ingestion Pipelines [Walkthrough]",
       "description": "0:00 - Introduction\n02:15 - Architecture Overview\n06:40 - Cluster Autoscaling\n12:10 - Production Benchmark Results",
-      "hashtags": "#MHTECHIN #Kubernetes #TechWalkthrough",
+      "hashtags": "#PostKaro #Kubernetes #TechWalkthrough",
       "subject": ""
     },
     "website_newsletter": {
       "subject": "Deep Dive: Microservices Architecture Patterns for Enterprise Systems",
       "description": "Modern enterprise systems demand architectures capable of scaling on demand while isolating fault domains. In this comprehensive technical breakdown, we examine service discovery, circuit breaking, and event-driven communication protocols implemented for Tier-1 clients.",
       "caption": "",
-      "hashtags": "#CloudNative #MHTECHIN #SoftwareEngineering"
+      "hashtags": "#CloudNative #PostKaro #SoftwareEngineering"
     }
   }
 }
@@ -220,7 +220,7 @@ Content-Type: image/png
       "id": "usr_6741dfa92841",
       "name": "Alex Vance",
       "role": "Staff Solutions Architect",
-      "avatar": "https://res.cloudinary.com/mhtechin/image/upload/v1700000000/avatars/alex-vance.jpg"
+      "avatar": "https://res.cloudinary.com/postkaro/image/upload/v1700000000/avatars/alex-vance.jpg"
     },
     "platforms": ["linkedin", "youtube", "website_newsletter"],
     "media": [
@@ -229,7 +229,7 @@ Content-Type: image/png
         "name": "k8s-architecture-diagram.png",
         "type": "image",
         "size": "1.4 MB",
-        "url": "https://res.cloudinary.com/mhtechin/image/upload/v1732389100/content/k8s-architecture-diagram.png"
+        "url": "https://res.cloudinary.com/postkaro/image/upload/v1732389100/content/k8s-architecture-diagram.png"
       }
     ],
     "platformData": { ... },
@@ -348,8 +348,8 @@ Authorization: Bearer <adminAccessToken>
 {
   "success": true,
   "data": {
-    "caption": "Most organizations treat autonomous AI agents as an experimental novelty. That is a costly misconception.\n\nWhen we analyze production-grade agent swarms at MHTECHIN, one trait stands out: strict boundary controls before tool execution.\n\nKey pillars of enterprise agentic deployment:\n1. Sandboxed runtime execution\n2. Real-time telemetry on output drift\n3. Enforced human-in-the-loop validation checkpoints\n\nHow is your organization approaching production AI safety? Share your thoughts below.",
-    "suggestedHashtags": "#MHTECHIN #EnterpriseAI #AgenticAI #CloudEngineering #SoftwareArchitecture"
+    "caption": "Most organizations treat autonomous AI agents as an experimental novelty. That is a costly misconception.\n\nWhen we analyze production-grade agent swarms at PostKaro, one trait stands out: strict boundary controls before tool execution.\n\nKey pillars of enterprise agentic deployment:\n1. Sandboxed runtime execution\n2. Real-time telemetry on output drift\n3. Enforced human-in-the-loop validation checkpoints\n\nHow is your organization approaching production AI safety? Share your thoughts below.",
+    "suggestedHashtags": "#PostKaro #EnterpriseAI #AgenticAI #CloudEngineering #SoftwareArchitecture"
   }
 }
 ```
@@ -369,12 +369,12 @@ Authorization: Bearer <adminAccessToken>
 {
   "success": true,
   "data": {
-    "reply": "Here is an enterprise-grade LinkedIn post tailored for MHTECHIN:\n\n🛡️ **Announcing the MHTECHIN Zero-Trust Cloud Audit**\n\nPerimeter security is obsolete. Modern enterprises operate across hybrid clouds where every microservice interaction requires verifiable identity.\n\nOur engineering team is launching the **MHTECHIN Zero-Trust Cloud Audit**:\n• Comprehensive mTLS and service mesh verification\n• Least-privilege RBAC automated enforcement\n• Post-quantum cryptographic cipher suite readiness\n\nIs your infrastructure fortified against lateral movement?\n\n#MHTECHIN #Cybersecurity #ZeroTrust #CloudSecurity #EnterpriseTech",
+    "reply": "Here is an enterprise-grade LinkedIn post tailored for PostKaro:\n\n🛡️ **Announcing the PostKaro Zero-Trust Cloud Audit**\n\nPerimeter security is obsolete. Modern enterprises operate across hybrid clouds where every microservice interaction requires verifiable identity.\n\nOur engineering team is launching the **PostKaro Zero-Trust Cloud Audit**:\n• Comprehensive mTLS and service mesh verification\n• Least-privilege RBAC automated enforcement\n• Post-quantum cryptographic cipher suite readiness\n\nIs your infrastructure fortified against lateral movement?\n\n#PostKaro #Cybersecurity #ZeroTrust #CloudSecurity #EnterpriseTech",
     "suggestedAction": "send_to_studio",
     "generatedContent": {
-      "title": "MHTECHIN Zero-Trust Cloud Infrastructure Audit",
+      "title": "PostKaro Zero-Trust Cloud Infrastructure Audit",
       "platforms": ["linkedin", "website_newsletter"],
-      "content": "🛡️ Announcing the MHTECHIN Zero-Trust Cloud Audit\n\nPerimeter security is obsolete..."
+      "content": "🛡️ Announcing the PostKaro Zero-Trust Cloud Audit\n\nPerimeter security is obsolete..."
     }
   }
 }
@@ -403,7 +403,7 @@ Authorization: Bearer <adminAccessToken>
       "sourceUrl": "https://www.gartner.com",
       "keyTags": ["AgenticAI", "WorkflowAutomation", "LLMOrchestration", "Enterprise"],
       "suggestedIdeas": [
-        "How MHTECHIN implements human-in-the-loop guardrails for agentic systems",
+        "How PostKaro implements human-in-the-loop guardrails for agentic systems",
         "The death of manual data entry: Autonomous CRM sync architecture",
         "Benchmark study: Agentic vs Traditional API integrations in Fintech"
       ]

@@ -1,9 +1,9 @@
 # Phase 4.3 — Real PostgreSQL Integration Verification Report
 
-**Project:** MHTECHIN AI Social Media Content Management & Automation Platform  
+**Project:** PostKaro AI Social Media Content Management & Automation Platform  
 **Environment:** Local Development / Windows 11  
 **Database:** PostgreSQL 18 (`postgresql-x64-18` Windows Service)  
-**Database Name:** `mhtechin_cms`  
+**Database Name:** `postkaro_cms`  
 **Schema:** `public`  
 **ORM / Client:** Prisma 5.22.0  
 **Verification Date:** November 24, 2026  
@@ -32,7 +32,7 @@ All 14 dedicated real PostgreSQL integration tests passed with zero failures. In
   ```
 
 ### 2.2 Tables Inspected in Live Database
-A direct query against `information_schema.tables` confirmed that all 13 expected relation tables and 130 column definitions are present in the `public` schema of `mhtechin_cms`:
+A direct query against `information_schema.tables` confirmed that all 13 expected relation tables and 130 column definitions are present in the `public` schema of `postkaro_cms`:
 
 | # | Table Name | Purpose | Foreign Key Relationships |
 |---|------------|---------|---------------------------|
@@ -54,7 +54,7 @@ A direct query against `information_schema.tables` confirmed that all 13 expecte
 
 ## 3. Real PostgreSQL Integration Test Results
 
-A dedicated live integration test suite was created at [real-postgres.test.ts](file:///c:/Users/CODE/Desktop/MHTECHIN/Frontend/backend/tests/integration/real-postgres.test.ts). It imports the live Prisma database client directly without any mocking layer.
+A dedicated live integration test suite was created at [real-postgres.test.ts](file:///c:/Users/CODE/Desktop/PostKaro/Frontend/backend/tests/integration/real-postgres.test.ts). It imports the live Prisma database client directly without any mocking layer.
 
 ### 3.1 Test Execution Metrics
 - **Test File:** `backend/tests/integration/real-postgres.test.ts`

@@ -1,6 +1,6 @@
 # Architectural Decision Records (ADRs)
 
-This document records the foundational architectural decisions made for the **MHTECHIN AI Social Media Content Management & Automation Platform**.
+This document records the foundational architectural decisions made for the **PostKaro AI Social Media Content Management & Automation Platform**.
 
 ---
 

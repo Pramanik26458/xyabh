@@ -1,6 +1,6 @@
-# MHTECHIN Platform - Master Documentation Hub
+# PostKaro Platform - Master Documentation Hub
 
-Welcome to the comprehensive documentation hub for the **MHTECHIN AI Social Media Content Management & Automation Platform**.
+Welcome to the comprehensive documentation hub for the **PostKaro AI Social Media Content Management & Automation Platform**.
 
 This documentation is available in two complementary formats:
 1. **Executive Microsoft Word Documents (`.docx`)**: Complete, enterprise-styled reports formatted with executive headers, styled tables, code callouts, and confidentiality markers.

@@ -46,7 +46,7 @@ describe('Media Management Module Integration Tests', () => {
       data: {
         id: 'usr-employee-alex',
         name: 'Alex Vance',
-        email: 'alex@mhtechin.com',
+        email: 'alex@postkaro.com',
         role: Role.EMPLOYEE,
         isActive: true,
       },
@@ -62,7 +62,7 @@ describe('Media Management Module Integration Tests', () => {
       data: {
         id: 'usr-employee-priya',
         name: 'Priya Sharma',
-        email: 'priya@mhtechin.com',
+        email: 'priya@postkaro.com',
         role: Role.EMPLOYEE,
         isActive: true,
       },
@@ -78,7 +78,7 @@ describe('Media Management Module Integration Tests', () => {
       data: {
         id: 'usr-admin-cto',
         name: 'Chief Technology Officer',
-        email: 'cto@mhtechin.com',
+        email: 'cto@postkaro.com',
         role: Role.ADMIN,
         isActive: true,
       },
@@ -94,9 +94,9 @@ describe('Media Management Module Integration Tests', () => {
   describe('POST /api/v1/media/upload', () => {
     it('should successfully upload an image and persist metadata in database', async () => {
       mockUploadBuffer.mockResolvedValueOnce({
-        url: 'http://res.cloudinary.com/mhtechin/image/upload/v123/k8s.png',
-        secure_url: 'https://res.cloudinary.com/mhtechin/image/upload/v123/k8s.png',
-        public_id: 'mhtechin_cms/content/k8s_abc123',
+        url: 'http://res.cloudinary.com/postkaro/image/upload/v123/k8s.png',
+        secure_url: 'https://res.cloudinary.com/postkaro/image/upload/v123/k8s.png',
+        public_id: 'postkaro_cms/content/k8s_abc123',
         format: 'png',
         bytes: 1048576,
         width: 1920,
@@ -112,8 +112,8 @@ describe('Media Management Module Integration Tests', () => {
       expect(response.body.success).toBe(true);
       expect(response.body.data.name).toBe('k8s-diagram.png');
       expect(response.body.data.type).toBe('image');
-      expect(response.body.data.secureUrl).toBe('https://res.cloudinary.com/mhtechin/image/upload/v123/k8s.png');
-      expect(response.body.data.cloudinaryPublicId).toBe('mhtechin_cms/content/k8s_abc123');
+      expect(response.body.data.secureUrl).toBe('https://res.cloudinary.com/postkaro/image/upload/v123/k8s.png');
+      expect(response.body.data.cloudinaryPublicId).toBe('postkaro_cms/content/k8s_abc123');
 
       // Verify database record
       const inDb = mockPrisma.mediaAssets.find((m) => m.id === response.body.data.id);

@@ -1,6 +1,6 @@
 # Security Architecture
 
-The **MHTECHIN AI Social Media Content Management & Automation Platform** employs defense-in-depth principles across its networking, authentication, authorization, AI processing, and persistence layers.
+The **PostKaro AI Social Media Content Management & Automation Platform** employs defense-in-depth principles across its networking, authentication, authorization, AI processing, and persistence layers.
 
 ---
 
@@ -30,16 +30,16 @@ The **MHTECHIN AI Social Media Content Management & Automation Platform** employ
 ## 2. Authentication & Token Management
 
 ### 2.1 Corporate Domain Restriction
-To enforce strict internal corporate tenancy, user registration is restricted to `@mhtechin.com` email addresses:
+To enforce strict internal corporate tenancy, user registration is restricted to `@postkaro.com` email addresses:
 ```typescript
-if (!email.endsWith('@mhtechin.com')) {
-  throw new AppError('Only official @mhtechin.com company email addresses are allowed.', 400, 'INVALID_COMPANY_DOMAIN');
+if (!email.endsWith('@postkaro.com')) {
+  throw new AppError('Only official @postkaro.com company email addresses are allowed.', 400, 'INVALID_COMPANY_DOMAIN');
 }
 ```
 
 ### 2.2 Dual-Token Architecture
 - **Access Tokens**: Short-lived (`15 minutes`), signed with `JWT_ACCESS_SECRET` (minimum 32 characters), containing subject `id`, `email`, and `role`.
-- **Refresh Tokens**: Long-lived (`7 days`), signed with `JWT_REFRESH_SECRET`, transmitted strictly inside an `HttpOnly`, `SameSite=Lax`, `Secure` (in production) cookie named `mhtechin_refresh_token`.
+- **Refresh Tokens**: Long-lived (`7 days`), signed with `JWT_REFRESH_SECRET`, transmitted strictly inside an `HttpOnly`, `SameSite=Lax`, `Secure` (in production) cookie named `postkaro_refresh_token`.
 
 ### 2.3 Token Rotation & Automatic Session Invalidation
 Every refresh invocation rotates both the access token and the refresh token. The backend saves a SHA-256 hash of active refresh tokens in the `refresh_tokens` table.

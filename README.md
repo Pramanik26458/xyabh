@@ -1,12 +1,12 @@
-# MHTECHIN AI Social Media Content Management & Automation Platform
+# PostKaro AI Social Media Content Management & Automation Platform
 
-Enterprise AI-powered Social Media Content Management, Multi-Platform Publishing, and Automated Review Dashboard for MHTECHIN.
+Enterprise AI-powered Social Media Content Management, Multi-Platform Publishing, and Automated Review Dashboard for PostKaro.
 
 ---
 
 ## 1. Project Title & Overview
 
-The **MHTECHIN AI Social Media Content Management & Automation Platform** is an enterprise-grade web application engineered to centralize, streamline, and scale social media content creation, multi-platform adaptation, editorial review, and automated publishing across 6 digital channels: LinkedIn, Instagram, Facebook, YouTube, Email Newsletters, and Website Technical Articles.
+The **PostKaro AI Social Media Content Management & Automation Platform** is an enterprise-grade web application engineered to centralize, streamline, and scale social media content creation, multi-platform adaptation, editorial review, and automated publishing across 6 digital channels: LinkedIn, Instagram, Facebook, YouTube, Email Newsletters, and Website Technical Articles.
 
 ---
 
@@ -26,7 +26,7 @@ Enterprise engineering and marketing teams face significant hurdles when produci
 - **AI-Accelerated Ideation**: Integrate Groq LLMs and Tavily live search to research industry trends and draft SEO-optimized copy in seconds.
 - **Editorial Governance**: Enforce an approval gate where only designated administrators can approve and publish content.
 - **Secure Buffer Distribution**: Centralize multi-channel publishing through the Buffer GraphQL API without distributing raw social tokens.
-- **Enterprise Security**: Enforce corporate domain gating (`@mhtechin.com`), two-step OTP verification, and JWT session rotation.
+- **Enterprise Security**: Enforce corporate domain gating (`@postkaro.com`), two-step OTP verification, and JWT session rotation.
 
 ---
 
@@ -55,7 +55,7 @@ Enterprise engineering and marketing teams face significant hurdles when produci
 
 ```mermaid
 flowchart TD
-    A["Employee Login (@mhtechin.com + OTP)"] --> B["Content Studio (/studio)"]
+    A["Employee Login (@postkaro.com + OTP)"] --> B["Content Studio (/studio)"]
     B --> C["Generate AI Copy (Groq + Tavily)"]
     C --> D["Attach Media (Cloudinary CDN)"]
     D --> E["Save as DRAFT"]
@@ -136,7 +136,7 @@ graph LR
 ## 9. Project Directory Structure
 
 ```text
-MHTECHIN/
+PostKaro/
 ├── frontend/                     # React 18 + Vite SPA client
 │   ├── public/                   # Static assets
 │   ├── src/                      # Components, layouts, pages, routes, store, services
@@ -311,7 +311,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:3000` and sign in with `admin@mhtechin.com` / `MHTECHIN_Admin_2026!Secure`.
+Open `http://localhost:3000` and sign in with `admin@postkaro.com` / `PostKaro_Admin_2026!Secure`.
 
 ---
 
@@ -336,7 +336,7 @@ cd backend && npm test -- tests/integration/content.test.ts
 
 ## 13. Security Overview
 
-- **Corporate Email Enforced**: Only `@mhtechin.com` email addresses are permitted.
+- **Corporate Email Enforced**: Only `@postkaro.com` email addresses are permitted.
 - **Two-Step OTP Verification**: 6-digit cryptographic verification code sent on every login.
 - **Dual-Token System**: Short-lived 15m access token in memory/localStorage + 7d refresh token in `HttpOnly` cookie.
 - **Role-Based Guards**: Express RBAC middleware preventing unauthorized privilege escalation.
@@ -347,4 +347,4 @@ cd backend && npm test -- tests/integration/content.test.ts
 
 ## 14. License & Proprietary Notice
 
-Proprietary and confidential software property of **MHTECHIN**. All rights reserved.
+Proprietary and confidential software property of **PostKaro**. All rights reserved.

@@ -1,6 +1,6 @@
 # Local Developer Setup & Onboarding Guide
 
-This guide walks a new engineer through setting up and running the MHTECHIN platform from scratch.
+This guide walks a new engineer through setting up and running the PostKaro platform from scratch.
 
 ---
 
@@ -17,7 +17,7 @@ This guide walks a new engineer through setting up and running the MHTECHIN plat
 ### Step 1: Clone Repository
 ```bash
 git clone <repository_url>
-cd MHTECHIN
+cd PostKaro
 ```
 
 ### Step 2: Configure & Start Backend
@@ -68,7 +68,7 @@ npm run dev
 
 1. Open your browser at `http://localhost:3000`.
 2. Login with the provisioned administrator credentials:
-   - Email: `admin@mhtechin.com`
-   - Password: `MHTECHIN_Admin_2026!Secure`
+   - Email: `admin@postkaro.com`
+   - Password: `PostKaro_Admin_2026!Secure`
 3. Enter the 6-digit OTP code printed in your backend terminal console.
 4. You will be authenticated as `ADMIN` with access to the Content Studio and Admin Review Queue.

@@ -67,7 +67,7 @@ Lists content items. Non-admin employees see only their own drafts; admins see c
         "id": "cnt-101",
         "title": "Architecting Zero-Trust Cloud Networks on Kubernetes",
         "status": "DRAFT",
-        "author": { "name": "Alex Vance", "email": "alex.vance@mhtechin.com" },
+        "author": { "name": "Alex Vance", "email": "alex.vance@postkaro.com" },
         "platforms": ["LINKEDIN", "INSTAGRAM"]
       }
     ],

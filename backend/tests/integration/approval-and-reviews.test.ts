@@ -29,7 +29,7 @@ describe('Phase 3: Admin Review, Approval Workflow & Rejection Feedback Integrat
       data: {
         id: 'usr-employee-alex',
         name: 'Alex Vance',
-        email: 'alex@mhtechin.com',
+        email: 'alex@postkaro.com',
         role: Role.EMPLOYEE,
         jobTitle: 'Staff Architect',
         isActive: true,
@@ -46,7 +46,7 @@ describe('Phase 3: Admin Review, Approval Workflow & Rejection Feedback Integrat
       data: {
         id: 'usr-employee-priya',
         name: 'Priya Sharma',
-        email: 'priya@mhtechin.com',
+        email: 'priya@postkaro.com',
         role: Role.EMPLOYEE,
         jobTitle: 'Frontend Engineer',
         isActive: true,
@@ -63,7 +63,7 @@ describe('Phase 3: Admin Review, Approval Workflow & Rejection Feedback Integrat
       data: {
         id: 'usr-admin-marcus',
         name: 'Marcus Brody',
-        email: 'marcus.admin@mhtechin.com',
+        email: 'marcus.admin@postkaro.com',
         role: Role.ADMIN,
         jobTitle: 'VP of Engineering',
         isActive: true,
@@ -424,7 +424,7 @@ describe('Phase 3: Admin Review, Approval Workflow & Rejection Feedback Integrat
         .post(`/api/v1/content/${item.id}/reject`)
         .set('Authorization', `Bearer ${adminToken}`)
         .send({
-          reason: 'Please add references to MHTECHIN whitepapers and include a call to action.',
+          reason: 'Please add references to PostKaro whitepapers and include a call to action.',
         });
 
       expect(res.status).toBe(200);
@@ -576,7 +576,7 @@ describe('Phase 3: Admin Review, Approval Workflow & Rejection Feedback Integrat
         data: {
           userId: employeeUser.id,
           title: 'Welcome',
-          message: 'Welcome to MHTECHIN platform.',
+          message: 'Welcome to PostKaro platform.',
           type: 'INFO',
           isRead: true,
         },

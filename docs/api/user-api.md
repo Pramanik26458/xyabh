@@ -25,7 +25,7 @@ Retrieves a paginated list of employees with search and role filters.
       {
         "id": "usr-1",
         "name": "Sarah Connor",
-        "email": "sarah.connor@mhtechin.com",
+        "email": "sarah.connor@postkaro.com",
         "role": "ADMIN",
         "jobTitle": "VP of Engineering",
         "isActive": true,
@@ -55,7 +55,7 @@ Retrieves a paginated list of employees with search and role filters.
   "data": {
     "id": "usr-1",
     "name": "Sarah Connor",
-    "email": "sarah.connor@mhtechin.com",
+    "email": "sarah.connor@postkaro.com",
     "role": "ADMIN",
     "jobTitle": "VP of Engineering",
     "isActive": true
@@ -73,8 +73,8 @@ Retrieves a paginated list of employees with search and role filters.
 ```json
 {
   "name": "David Miller",
-  "email": "david.miller@mhtechin.com",
-  "password": "MHTECHIN_David2026!",
+  "email": "david.miller@postkaro.com",
+  "password": "PostKaro_David2026!",
   "role": "EMPLOYEE",
   "jobTitle": "Cloud Infrastructure Engineer"
 }
@@ -86,7 +86,7 @@ Retrieves a paginated list of employees with search and role filters.
   "message": "User provisioned successfully.",
   "data": {
     "id": "usr-2",
-    "email": "david.miller@mhtechin.com",
+    "email": "david.miller@postkaro.com",
     "role": "EMPLOYEE"
   }
 }

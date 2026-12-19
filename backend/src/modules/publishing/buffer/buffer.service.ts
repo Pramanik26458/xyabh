@@ -195,7 +195,7 @@ export class BufferPublishingService {
             finalStatus = PublishStatus.SCHEDULED;
             responsePayload = {
               provider: 'linkedin-direct',
-              scheduledVia: 'mhtechin-scheduler',
+              scheduledVia: 'postkaro-scheduler',
               scheduledFor: scheduledDate.toISOString(),
             };
           } else {

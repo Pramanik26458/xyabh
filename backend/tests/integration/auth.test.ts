@@ -22,12 +22,12 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
 
   describe('POST /api/v1/auth/login', () => {
     it('should authenticate valid employee and return access token + secure refresh cookie', async () => {
-      const passwordHash = await hashPassword('MHTECHIN_Secret123!');
+      const passwordHash = await hashPassword('PostKaro_Secret123!');
       const user = await mockPrisma.user.create({
         data: {
           id: 'usr-employee-1',
           name: 'Alex Vance',
-          email: 'alex.vance@mhtechin.com',
+          email: 'alex.vance@postkaro.com',
           passwordHash,
           role: Role.EMPLOYEE,
           jobTitle: 'Staff Solutions Architect',
@@ -38,14 +38,14 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const response = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'alex.vance@mhtechin.com',
-          password: 'MHTECHIN_Secret123!',
+          email: 'alex.vance@postkaro.com',
+          password: 'PostKaro_Secret123!',
         });
 
       expect(response.status).toBe(200);
       expect(response.body.success).toBe(true);
       expect(response.body.data.user.id).toBe(user.id);
-      expect(response.body.data.user.email).toBe('alex.vance@mhtechin.com');
+      expect(response.body.data.user.email).toBe('alex.vance@postkaro.com');
       expect(response.body.data.user.role).toBe('EMPLOYEE');
       expect(response.body.data.accessToken).toBeDefined();
 
@@ -61,7 +61,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       await mockPrisma.user.create({
         data: {
           name: 'Priya Sharma',
-          email: 'priya.sharma@mhtechin.com',
+          email: 'priya.sharma@postkaro.com',
           passwordHash,
           role: Role.EMPLOYEE,
         },
@@ -70,7 +70,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const response = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'priya.sharma@mhtechin.com',
+          email: 'priya.sharma@postkaro.com',
           password: 'WrongPassword!',
         });
 
@@ -83,7 +83,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const response = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'nonexistent@mhtechin.com',
+          email: 'nonexistent@postkaro.com',
           password: 'AnyPassword123!',
         });
 
@@ -97,7 +97,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       await mockPrisma.user.create({
         data: {
           name: 'Deactivated User',
-          email: 'deactivated@mhtechin.com',
+          email: 'deactivated@postkaro.com',
           passwordHash,
           role: Role.EMPLOYEE,
           isActive: false,
@@ -107,7 +107,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const response = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'deactivated@mhtechin.com',
+          email: 'deactivated@postkaro.com',
           password: 'ValidPassword123!',
         });
 
@@ -124,7 +124,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
         data: {
           id: 'usr-alex',
           name: 'Alex Vance',
-          email: 'alex.vance@mhtechin.com',
+          email: 'alex.vance@postkaro.com',
           passwordHash,
           role: Role.EMPLOYEE,
           isActive: true,
@@ -135,7 +135,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const loginRes = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'alex.vance@mhtechin.com',
+          email: 'alex.vance@postkaro.com',
           password: 'Password123!',
         });
 
@@ -150,7 +150,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       expect(refreshRes.status).toBe(200);
       expect(refreshRes.body.success).toBe(true);
       expect(refreshRes.body.data.accessToken).toBeDefined();
-      expect(refreshRes.body.data.user.email).toBe('alex.vance@mhtechin.com');
+      expect(refreshRes.body.data.user.email).toBe('alex.vance@postkaro.com');
 
       // Old token should be revoked
       const oldToken = mockPrisma.refreshTokens.find((t) => t.revokedAt !== null);
@@ -163,7 +163,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
         data: {
           id: 'usr-compromised',
           name: 'Security Test User',
-          email: 'compromised@mhtechin.com',
+          email: 'compromised@postkaro.com',
           passwordHash,
           role: Role.EMPLOYEE,
           isActive: true,
@@ -174,7 +174,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const loginRes = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'compromised@mhtechin.com',
+          email: 'compromised@postkaro.com',
           password: 'Password123!',
         });
 
@@ -208,7 +208,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
         data: {
           id: 'usr-test-me',
           name: 'Marcus Chen',
-          email: 'marcus.chen@mhtechin.com',
+          email: 'marcus.chen@postkaro.com',
           passwordHash,
           role: Role.EMPLOYEE,
           jobTitle: 'Cybersecurity Specialist',
@@ -219,7 +219,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const loginRes = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'marcus.chen@mhtechin.com',
+          email: 'marcus.chen@postkaro.com',
           password: 'Secret123!',
         });
 
@@ -230,7 +230,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
         .set('Authorization', `Bearer ${accessToken}`);
 
       expect(meRes.status).toBe(200);
-      expect(meRes.body.data.email).toBe('marcus.chen@mhtechin.com');
+      expect(meRes.body.data.email).toBe('marcus.chen@postkaro.com');
       expect(meRes.body.data.name).toBe('Marcus Chen');
       expect(meRes.body.data.role).toBe('EMPLOYEE');
     });
@@ -249,7 +249,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
         data: {
           id: 'usr-logout',
           name: 'Elena Rostova',
-          email: 'elena@mhtechin.com',
+          email: 'elena@postkaro.com',
           passwordHash,
           role: Role.EMPLOYEE,
           isActive: true,
@@ -259,7 +259,7 @@ describe('Authentication & Token Lifecycle Integration Tests', () => {
       const loginRes = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'elena@mhtechin.com',
+          email: 'elena@postkaro.com',
           password: 'Secret123!',
         });
 

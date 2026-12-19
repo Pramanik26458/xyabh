@@ -25,7 +25,7 @@ Promotes an employee to `ADMIN` or demotes an administrator to `EMPLOYEE`. Prote
   "message": "User role updated successfully.",
   "data": {
     "id": "usr-uuid-1234",
-    "email": "alex.vance@mhtechin.com",
+    "email": "alex.vance@postkaro.com",
     "role": "ADMIN"
   }
 }
